@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
 import 'storage_service.dart';
 import '../models/dashboard_models.dart';
+import '../config/app_config.dart';
 
 /// DashboardService
 /// Fetches national statistics from the backend and invokes the
 /// agentic analysis pipeline (same endpoint as chat but with a
 /// structured prompt) so we get AI-generated insights & charts.
 class DashboardService {
-  static const String _baseUrl =
-      'https://smart-se26-agentic-ai-production.up.railway.app/api';
+  static const String _baseUrl = AppConfig.apiBaseUrl;
 
   late final Dio _dio;
 

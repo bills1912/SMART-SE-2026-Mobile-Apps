@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' hide ChangeNotifierProvider, Consumer;
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'core/theme/app_theme.dart';
@@ -10,6 +11,7 @@ import 'core/providers/chat_provider.dart';
 import 'core/providers/dashboard_provider.dart';
 import 'core/services/storage_service.dart';
 import 'core/services/api_service.dart';
+import 'features/paluta/data/paluta_cache_service.dart';
 
 import 'features/splash/splash_screen.dart';
 import 'features/auth/login_screen.dart';
@@ -19,11 +21,14 @@ import 'features/chat/chat_screen.dart';
 import 'features/chat/chat_detail_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/profile/profile_screen.dart';
+import 'features/paluta/paluta_analytics_screen.dart';
+import 'features/widgets/connectivity_banner.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Hive.initFlutter();
+  await PalutaCacheService.init();
   await StorageService.init();
 
   await SystemChrome.setPreferredOrientations([
@@ -40,7 +45,15 @@ void main() async {
     ),
   );
 
-  runApp(const SmartSE2026App());
+  runApp(
+    // ProviderScope: root Riverpod, dibutuhkan agar modul Paluta Analytics
+    // (lib/features/paluta/) bisa memakai provider Riverpod. Fitur-fitur
+    // lama tetap 100% memakai Provider (MultiProvider di bawah) -- kedua
+    // sistem hidup berdampingan dengan aman karena tidak saling bergantung.
+    const ProviderScope(
+      child: SmartSE2026App(),
+    ),
+  );
 }
 
 class SmartSE2026App extends StatelessWidget {
@@ -73,6 +86,13 @@ class SmartSE2026App extends StatelessWidget {
             darkTheme: AppTheme.darkTheme,
             initialRoute: '/splash',
             onGenerateRoute: _generateRoute,
+            builder: (context, child) {
+              // ConnectivityBanner: overlay tipis di atas SEMUA halaman,
+              // muncul otomatis kalau device kehilangan koneksi internet.
+              // Penting di Paluta karena sinyal di beberapa kecamatan
+              // masih sering putus-putus.
+              return ConnectivityBanner(child: child ?? const SizedBox.shrink());
+            },
           );
         },
       ),
@@ -104,6 +124,8 @@ class SmartSE2026App extends StatelessWidget {
         return _buildPageRoute(const SettingsScreen(), settings);
       case '/profile':
         return _buildPageRoute(const ProfileScreen(), settings);
+      case '/paluta':
+        return _buildPageRoute(const PalutaAnalyticsScreen(), settings);
       default:
         return _buildPageRoute(const SplashScreen(), settings);
     }

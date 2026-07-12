@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'storage_service.dart';
 import '../models/chat_models.dart';
+import '../config/app_config.dart';
+import '../utils/app_logger.dart';
 
 /// API Response models matching backend auth_models.py
 class AuthUser {
@@ -61,8 +63,7 @@ class AuthResponse {
 
 /// ApiService - handles all HTTP requests to backend
 class ApiService {
-  static const String baseUrl =
-      'https://smart-se26-agentic-ai-production.up.railway.app/api';
+  static const String baseUrl = AppConfig.apiBaseUrl;
 
   late final Dio _dio;
 
@@ -83,15 +84,15 @@ class ApiService {
         if (token != null) {
           options.headers['Authorization'] = 'Bearer $token';
         }
-        print('[API] ${options.method} ${options.path}');
+        AppLogger.debug('[API] ${options.method} ${options.path}');
         return handler.next(options);
       },
       onResponse: (response, handler) {
-        print('[API] Response: ${response.statusCode}');
+        AppLogger.debug('[API] Response: ${response.statusCode}');
         return handler.next(response);
       },
       onError: (error, handler) {
-        print('[API] Error: ${error.message}');
+        AppLogger.debug('[API] Error: ${error.message}');
         return handler.next(error);
       },
     ));
@@ -160,7 +161,7 @@ class ApiService {
     try {
       await _dio.post('/auth/logout');
     } catch (e) {
-      print('[API] Logout error: $e');
+      AppLogger.debug('[API] Logout error: $e');
     } finally {
       await StorageService.instance.clearAll();
     }
@@ -231,7 +232,7 @@ class ApiService {
           sessions.add(ChatSession.fromJson(Map<String, dynamic>.from(s)));
         }
       } catch (e) {
-        print('[API] Error parsing session: $e');
+        AppLogger.debug('[API] Error parsing session: $e');
       }
     }
     return sessions;
@@ -263,12 +264,12 @@ class ApiService {
       if (e.response?.statusCode == 404) {
         // Fallback: delete one by one if batch endpoint is unavailable
         // (e.g. backend route order bug not yet fixed)
-        print('[API] Batch delete returned 404, falling back to sequential delete');
+        AppLogger.debug('[API] Batch delete returned 404, falling back to sequential delete');
         for (final id in sessionIds) {
           try {
             await _dio.delete('/sessions/$id');
           } catch (innerE) {
-            print('[API] Failed to delete session $id: $innerE');
+            AppLogger.debug('[API] Failed to delete session $id: $innerE');
           }
         }
       } else {
@@ -288,14 +289,14 @@ class ApiService {
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
         // Fallback: fetch all sessions then delete one by one
-        print('[API] Delete-all returned 404, falling back to fetch-then-delete');
+        AppLogger.debug('[API] Delete-all returned 404, falling back to fetch-then-delete');
         final sessions = await getSessions();
         for (final session in sessions) {
           if (session.id.isNotEmpty) {
             try {
               await _dio.delete('/sessions/${session.id}');
             } catch (innerE) {
-              print('[API] Failed to delete session ${session.id}: $innerE');
+              AppLogger.debug('[API] Failed to delete session ${session.id}: $innerE');
             }
           }
         }

@@ -6,6 +6,7 @@ import 'auth_provider.dart';
 import '../services/spatial_analysis_service.dart';
 import '../models/spatial_analysis_models.dart';
 import 'dart:convert';
+import '../utils/app_logger.dart';
 
 /// ChatProvider — manages chat sessions, messages, and spatial analysis.
 class ChatProvider extends ChangeNotifier {
@@ -64,7 +65,7 @@ class ChatProvider extends ChangeNotifier {
   }
 
   void _onAuthChanged() {
-    print('[ChatProvider] Auth changed: ${_authProvider.isAuthenticated}');
+    AppLogger.debug('[ChatProvider] Auth changed: ${_authProvider.isAuthenticated}');
     if (_authProvider.isAuthenticated) {
       loadSessions();
     } else {
@@ -232,7 +233,7 @@ class ChatProvider extends ChangeNotifier {
       String sessionId, int aiMsgIndex, String userQuery) async {
     final key = _storageKey(sessionId, aiMsgIndex);
     await StorageService.setString(key, userQuery);
-    print('[ChatProvider] Persisted spatial key=$key query="$userQuery"');
+    AppLogger.debug('[ChatProvider] Persisted spatial key=$key query="$userQuery"');
   }
 
   /// Rebuilds _spatialResults for all AI messages in [session] that have a
@@ -264,11 +265,11 @@ class ChatProvider extends ChangeNotifier {
 
         if (result.hasLocations) {
           _spatialResults[msg.id] = result;
-          print('[ChatProvider] Restored spatial msgId=${msg.id} '
+          AppLogger.debug('[ChatProvider] Restored spatial msgId=${msg.id} '
               'aiIdx=$i query="$storedQuery"');
         }
       } catch (e) {
-        print('[ChatProvider] Restore failed msgId=${msg.id}: $e');
+        AppLogger.error('[ChatProvider] Restore failed msgId=${msg.id}: $e');
       }
     }
   }
@@ -479,7 +480,7 @@ class ChatProvider extends ChangeNotifier {
                 response.sessionId, aiMsgIndex, message.trim());
           }
 
-          print('[ChatProvider] Spatial stored localId=$localAiId '
+          AppLogger.debug('[ChatProvider] Spatial stored localId=$localAiId '
               'aiIdx=$aiMsgIndex locations=${spatialResult.locations.length}');
         }
       }
@@ -491,7 +492,7 @@ class ChatProvider extends ChangeNotifier {
       notifyListeners();
       return response;
     } catch (e) {
-      print('[ChatProvider] sendMessage error: $e');
+      AppLogger.error('[ChatProvider] sendMessage error: $e');
       final errorMessage = ChatMessage(
         id: 'error_${DateTime.now().millisecondsSinceEpoch}',
         sessionId: _currentSession?.id ?? '',
@@ -578,7 +579,7 @@ class ChatProvider extends ChangeNotifier {
         analysisData: analysisData,
       );
     } catch (e) {
-      print('[ChatProvider] Spatial build error: $e');
+      AppLogger.error('[ChatProvider] Spatial build error: $e');
       return null;
     }
   }

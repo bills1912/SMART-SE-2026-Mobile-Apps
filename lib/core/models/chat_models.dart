@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../utils/app_logger.dart';
 
 /// Enum for data sources - matches backend DataSource
 enum DataSource {
@@ -168,6 +169,19 @@ class VisualizationConfig {
     if (series is List && series.isNotEmpty) {
       final seriesData = series[0]['data'];
       if (seriesData is List) {
+        // For gauge charts (single value 0-100, from Paluta indicator viz)
+        if (chartType == 'gauge') {
+          if (seriesData.isEmpty) return [];
+          final item = seriesData[0];
+          final val = item is Map ? item['value'] : item;
+          final name = item is Map ? item['name']?.toString() ?? '' : '';
+          return [
+            {
+              'label': name,
+              'value': val is num ? val : 0,
+            }
+          ];
+        }
         // For pie charts
         if (chartType == 'pie') {
           return seriesData.map((item) {
@@ -428,7 +442,7 @@ class ChatSession {
             parsedMessages.add(ChatMessage.fromJson(Map<String, dynamic>.from(m)));
           }
         } catch (e) {
-          print('[ChatSession] Error parsing message: $e');
+          AppLogger.error('[ChatSession] Error parsing message: $e');
         }
       }
     }

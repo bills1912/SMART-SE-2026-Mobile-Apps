@@ -7,6 +7,7 @@ import '../../core/providers/auth_provider.dart';
 import '../widgets/gradient_button.dart';
 import '../widgets/glass_card.dart';
 import '../widgets/custom_text_field.dart';
+import '../../core/utils/app_logger.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -68,22 +69,22 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await _googleSignIn.signOut();
 
-      print('[LoginScreen] Starting Google Sign In...');
+      AppLogger.debug('[LoginScreen] Starting Google Sign In...');
 
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
 
       if (googleUser == null) {
-        print('[LoginScreen] User cancelled Google Sign In');
+        AppLogger.debug('[LoginScreen] User cancelled Google Sign In');
         setState(() => _isGoogleLoading = false);
         return;
       }
 
-      print('[LoginScreen] Google Sign In Success:');
-      print('[LoginScreen] - Email: ${googleUser.email}');
-      print('[LoginScreen] - Name: ${googleUser.displayName}');
-      print('[LoginScreen] - Photo: ${googleUser.photoUrl}');
+      AppLogger.debug('[LoginScreen] Google Sign In Success:');
+      AppLogger.debug('[LoginScreen] - Email: ${googleUser.email}');
+      AppLogger.debug('[LoginScreen] - Name: ${googleUser.displayName}');
+      AppLogger.debug('[LoginScreen] - Photo: ${googleUser.photoUrl}');
 
-      print('[LoginScreen] Sending to backend...');
+      AppLogger.debug('[LoginScreen] Sending to backend...');
 
       final authProvider = context.read<AuthProvider>();
       final success = await authProvider.loginWithGoogle(
@@ -93,10 +94,10 @@ class _LoginScreenState extends State<LoginScreen> {
         picture: googleUser.photoUrl,
       );
 
-      print('[LoginScreen] Backend response: success=$success');
+      AppLogger.debug('[LoginScreen] Backend response: success=$success');
 
       if (success && mounted) {
-        print('[LoginScreen] Login successful, navigating to dashboard');
+        AppLogger.debug('[LoginScreen] Login successful, navigating to dashboard');
         // FIX: Clear entire navigation stack so pressing back exits the app
         Navigator.pushNamedAndRemoveUntil(
           context,
@@ -104,12 +105,12 @@ class _LoginScreenState extends State<LoginScreen> {
               (route) => false,
         );
       } else if (mounted) {
-        print('[LoginScreen] Login failed: ${authProvider.error}');
+        AppLogger.error('[LoginScreen] Login failed: ${authProvider.error}');
         _showError(authProvider.error ?? 'Google login failed');
       }
     } catch (e, stackTrace) {
-      print('[LoginScreen] Google Sign In Error: $e');
-      print('[LoginScreen] Stack trace: $stackTrace');
+      AppLogger.error('[LoginScreen] Google Sign In Error: $e');
+      AppLogger.error('[LoginScreen] Stack trace: $stackTrace');
       if (mounted) {
         _showError('Gagal login dengan Google: ${_parseGoogleError(e)}');
       }

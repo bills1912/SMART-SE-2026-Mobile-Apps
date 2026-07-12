@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:syncfusion_flutter_charts/charts.dart' as sf;
 import '../../../core/theme/app_theme.dart';
 import '../../../core/models/chat_models.dart';
 import '../../widgets/chart_narrative_widget.dart';
@@ -160,6 +161,8 @@ class _VisualizationCardState extends State<VisualizationCard> {
         return 'Heatmap';
       case 'radar':
         return 'Radar Chart';
+      case 'gauge':
+        return 'Gauge';
       default:
         return 'Chart';
     }
@@ -179,6 +182,8 @@ class _VisualizationCardState extends State<VisualizationCard> {
         return Icons.grid_on;
       case 'radar':
         return Icons.radar;
+      case 'gauge':
+        return Icons.speed;
       default:
         return Icons.insert_chart;
     }
@@ -205,9 +210,65 @@ class _VisualizationCardState extends State<VisualizationCard> {
         return _buildHeatmapFallback(isDark);
       case 'radar':
         return _buildRadarFallback(isDark, chartData);
+      case 'gauge':
+        return _buildGaugeChart(isDark, chartData);
       default:
         return _buildBarChart(isDark, chartData);
     }
+  }
+
+  Widget _buildGaugeChart(bool isDark, List<Map<String, dynamic>> data) {
+    if (data.isEmpty) return _buildEmptyState(isDark);
+    final value = (data.first['value'] as num?)?.toDouble() ?? 0.0;
+    final subtitle = data.first['label']?.toString() ?? '';
+    final color = isDark ? Colors.orangeAccent : const Color(0xFFE74C3C);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          height: 180,
+          child: sf.SfCircularChart(
+            margin: EdgeInsets.zero,
+            series: <sf.CircularSeries>[
+              sf.RadialBarSeries<_GaugeValue, String>(
+                dataSource: [_GaugeValue(value)],
+                xValueMapper: (_GaugeValue d, _) => 'value',
+                yValueMapper: (_GaugeValue d, _) => d.value,
+                maximumValue: 100,
+                radius: '95%',
+                innerRadius: '65%',
+                cornerStyle: sf.CornerStyle.bothCurve,
+                pointColorMapper: (_, _) => color,
+                trackColor: color.withValues(alpha: 0.12),
+                dataLabelSettings: const sf.DataLabelSettings(isVisible: false),
+              ),
+            ],
+            annotations: <sf.CircularChartAnnotation>[
+              sf.CircularChartAnnotation(
+                widget: Text(
+                  '${value.toStringAsFixed(1)}%',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (subtitle.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              subtitle,
+              style: TextStyle(fontSize: 12, color: isDark ? Colors.white70 : Colors.black54),
+              textAlign: TextAlign.center,
+            ),
+          ),
+      ],
+    );
   }
 
   Widget _buildBarChart(bool isDark, List<Map<String, dynamic>> data) {
@@ -720,4 +781,9 @@ class _VisualizationCardState extends State<VisualizationCard> {
     return value
         .toStringAsFixed(value.truncateToDouble() == value ? 0 : 1);
   }
+}
+
+class _GaugeValue {
+  final double value;
+  const _GaugeValue(this.value);
 }

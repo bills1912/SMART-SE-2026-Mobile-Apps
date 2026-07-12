@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import '../services/storage_service.dart';
+import '../utils/app_logger.dart';
 
 /// User model matching backend auth_models.py User
 class AppUser {
@@ -88,7 +89,7 @@ class AuthProvider extends ChangeNotifier {
             lastLogin: response.user!.lastLogin,
           );
           _isAuthenticated = true;
-          print('[AuthProvider] User authenticated: ${_user!.email}');
+          AppLogger.debug('[AuthProvider] User authenticated: ${_user!.email}');
         } else {
           // Token invalid, clear storage
           await StorageService.instance.clearAll();
@@ -96,7 +97,7 @@ class AuthProvider extends ChangeNotifier {
         }
       }
     } catch (e) {
-      print('[AuthProvider] Init error: $e');
+      AppLogger.error('[AuthProvider] Init error: $e');
       _isAuthenticated = false;
     }
 
@@ -130,7 +131,7 @@ class AuthProvider extends ChangeNotifier {
         await StorageService.set('user_name', _user!.name);
         await StorageService.set('user_id', _user!.userId);
 
-        print('[AuthProvider] Login success: ${_user!.email}');
+        AppLogger.debug('[AuthProvider] Login success: ${_user!.email}');
 
         _isLoading = false;
         notifyListeners();
@@ -142,7 +143,7 @@ class AuthProvider extends ChangeNotifier {
         return false;
       }
     } catch (e) {
-      print('[AuthProvider] Login error: $e');
+      AppLogger.error('[AuthProvider] Login error: $e');
       _error = _parseError(e);
       _isLoading = false;
       notifyListeners();
@@ -160,10 +161,10 @@ class AuthProvider extends ChangeNotifier {
 
     try {
       // Debug log to verify parameters
-      print('[AuthProvider] Registering user:');
-      print('[AuthProvider] - Name: $name');
-      print('[AuthProvider] - Email: $email');
-      print('[AuthProvider] - Password length: ${password.length}');
+      AppLogger.debug('[AuthProvider] Registering user:');
+      AppLogger.debug('[AuthProvider] - Name: $name');
+      AppLogger.debug('[AuthProvider] - Email: $email');
+      AppLogger.debug('[AuthProvider] - Password length: ${password.length}');
 
       // Call API with correct order: email, password, name (as expected by api_service)
       final response = await _apiService.register(email, password, name);
@@ -184,7 +185,7 @@ class AuthProvider extends ChangeNotifier {
         await StorageService.set('user_name', _user!.name);
         await StorageService.set('user_id', _user!.userId);
 
-        print('[AuthProvider] Registration success: ${_user!.email}');
+        AppLogger.debug('[AuthProvider] Registration success: ${_user!.email}');
 
         _isLoading = false;
         notifyListeners();
@@ -196,7 +197,7 @@ class AuthProvider extends ChangeNotifier {
         return false;
       }
     } catch (e) {
-      print('[AuthProvider] Register error: $e');
+      AppLogger.error('[AuthProvider] Register error: $e');
       _error = _parseError(e);
       _isLoading = false;
       notifyListeners();
@@ -223,9 +224,9 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      print('[AuthProvider] Google login with ID token');
-      print('[AuthProvider] - Email: $email');
-      print('[AuthProvider] - Name: $name');
+      AppLogger.debug('[AuthProvider] Google login with ID token');
+      AppLogger.debug('[AuthProvider] - Email: $email');
+      AppLogger.debug('[AuthProvider] - Name: $name');
 
       // Send ID token to backend for verification
       final response = await _apiService.loginWithGoogleToken(
@@ -251,7 +252,7 @@ class AuthProvider extends ChangeNotifier {
         await StorageService.set('user_name', _user!.name);
         await StorageService.set('user_id', _user!.userId);
 
-        print('[AuthProvider] Google login success: ${_user!.email}');
+        AppLogger.debug('[AuthProvider] Google login success: ${_user!.email}');
 
         _isLoading = false;
         notifyListeners();
@@ -263,7 +264,7 @@ class AuthProvider extends ChangeNotifier {
         return false;
       }
     } catch (e) {
-      print('[AuthProvider] Google login error: $e');
+      AppLogger.error('[AuthProvider] Google login error: $e');
       _error = _parseError(e);
       _isLoading = false;
       notifyListeners();
@@ -299,13 +300,13 @@ class AuthProvider extends ChangeNotifier {
       await StorageService.set('user_name', name);
       await StorageService.set('user_id', userId);
 
-      print('[AuthProvider] OAuth callback success: $email');
+      AppLogger.debug('[AuthProvider] OAuth callback success: $email');
 
       _isLoading = false;
       notifyListeners();
       return true;
     } catch (e) {
-      print('[AuthProvider] OAuth callback error: $e');
+      AppLogger.error('[AuthProvider] OAuth callback error: $e');
       _error = _parseError(e);
       _isLoading = false;
       notifyListeners();
@@ -322,7 +323,7 @@ class AuthProvider extends ChangeNotifier {
     try {
       await _apiService.logout();
     } catch (e) {
-      print('[AuthProvider] Logout API error: $e');
+      AppLogger.error('[AuthProvider] Logout API error: $e');
       // Continue with local logout even if API fails
     }
 
@@ -334,7 +335,7 @@ class AuthProvider extends ChangeNotifier {
     // Clear all stored data
     await StorageService.instance.clearAll();
 
-    print('[AuthProvider] Logout complete');
+    AppLogger.debug('[AuthProvider] Logout complete');
 
     _isLoading = false;
     notifyListeners();
@@ -359,7 +360,7 @@ class AuthProvider extends ChangeNotifier {
         notifyListeners();
       }
     } catch (e) {
-      print('[AuthProvider] Refresh user error: $e');
+      AppLogger.error('[AuthProvider] Refresh user error: $e');
     }
   }
 

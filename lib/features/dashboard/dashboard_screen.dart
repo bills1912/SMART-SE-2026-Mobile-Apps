@@ -84,6 +84,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                         const SizedBox(height: 24),
 
+                        // ── Paluta Analytics (data lokal Kab. Paluta) ──
+                        _PalutaAnalyticsCard(
+                          onTap: () => Navigator.pushNamed(context, '/paluta'),
+                        ).animate(delay: 150.ms).fadeIn(duration: 400.ms).slideY(begin: 0.08),
+
+                        const SizedBox(height: 24),
+
                         // ── Quick Prompts ──────────────────────────────
                         _SectionLabel(
                           label: 'Analisis Cepat',
@@ -493,6 +500,102 @@ class _AnalysisCardsGrid extends StatelessWidget {
             .fadeIn(duration: 350.ms)
             .slideY(begin: 0.08);
       }).toList(),
+    );
+  }
+}
+
+// ─── Paluta Analytics Entry Card ────────────────────────────────────────────
+// Kartu navigasi menonjol ke layar Paluta Analytics (data SE2026 riil
+// Kabupaten Padang Lawas Utara) -- ditaruh di posisi strategis, tepat
+// setelah statistik nasional, supaya jadi hal pertama yang dilihat user
+// setelah ringkasan nasional, sebelum masuk ke fitur chat/analisis umum.
+class _PalutaAnalyticsCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _PalutaAnalyticsCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF0D9488), Color(0xFF0F766E)], // teal — beda dari merah/oranye nasional, penanda "data lokal"
+            ),
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF0D9488).withValues(alpha: isDark ? 0.25 : 0.35),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(Icons.map_rounded, color: Colors.white, size: 26),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Flexible(
+                          child: Text(
+                            'Paluta Analytics',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.22),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            'DATA RIIL',
+                            style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Peta & indikator SE2026 khusus Kab. Padang Lawas Utara',
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 16),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

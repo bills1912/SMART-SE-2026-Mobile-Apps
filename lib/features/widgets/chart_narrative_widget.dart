@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -5,6 +6,7 @@ import 'package:dio/dio.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/models/chat_models.dart';
 import '../../../core/services/storage_service.dart';
+import '../../../core/config/app_config.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ChartNarrativeWidget
@@ -26,6 +28,40 @@ import '../../../core/services/storage_service.dart';
 
 /// In-memory cache: visualization.id → narasi
 final Map<String, String> _narrativeCache = {};
+
+/// Pembatas konkurensi GLOBAL untuk seluruh instance ChartNarrativeWidget.
+///
+/// LATAR BELAKANG: setiap kartu chart memicu POST /chat TERPISAH (lewat
+/// pipeline DS-STAR penuh di backend) hanya untuk narasi 2-3 kalimat.
+/// Query yang menghasilkan banyak kartu sekaligus (mis. analisis spasial
+/// dengan beberapa chart) tanpa pembatas ini akan menembak banyak request
+/// berat ke backend SECARA BERSAMAAN, yang bisa membebani backend sampai
+/// error 502. Dengan antrean ini, permintaan narasi diproses maksimal
+/// [_maxConcurrent] sekaligus -- sisanya menunggu giliran, bukan menembak
+/// semua sekaligus.
+class _NarrativeRequestQueue {
+  static const int _maxConcurrent = 2;
+  static int _active = 0;
+  static final List<Completer<void>> _waiting = [];
+
+  static Future<T> run<T>(Future<T> Function() task) async {
+    if (_active >= _maxConcurrent) {
+      final completer = Completer<void>();
+      _waiting.add(completer);
+      await completer.future;
+    }
+    _active++;
+    try {
+      return await task();
+    } finally {
+      _active--;
+      if (_waiting.isNotEmpty) {
+        final next = _waiting.removeAt(0);
+        if (!next.isCompleted) next.complete();
+      }
+    }
+  }
+}
 
 class ChartNarrativeWidget extends StatefulWidget {
   final VisualizationConfig visualization;
@@ -79,7 +115,7 @@ class _ChartNarrativeWidgetState extends State<ChartNarrativeWidget> {
     setState(() => _state = _NarrativeState.loading);
 
     try {
-      final result = await _fetchFromBackend();
+      final result = await _NarrativeRequestQueue.run(() => _fetchFromBackend());
       if (!mounted) return;
       _narrativeCache[widget.visualization.id] = result;
       setState(() {
@@ -96,8 +132,7 @@ class _ChartNarrativeWidgetState extends State<ChartNarrativeWidget> {
   // ── Backend Call ──────────────────────────────────────────────────────────
 
   Future<String> _fetchFromBackend() async {
-    const backendUrl =
-        'https://smart-se26-agentic-ai-production.up.railway.app/api';
+    const backendUrl = AppConfig.apiBaseUrl;
 
     final token = await StorageService.getSecure('session_token');
 
