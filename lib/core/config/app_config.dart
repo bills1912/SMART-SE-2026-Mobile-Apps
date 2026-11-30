@@ -22,4 +22,17 @@ class AppConfig {
 
   /// Base URL API (dengan suffix '/api'), dipakai oleh semua service.
   static const String apiBaseUrl = '$backendBaseUrl/api';
+
+  /// Versi aplikasi -- SAMAKAN dengan `version:` di pubspec.yaml setiap rilis
+  /// (atau isi saat build: --dart-define=APP_VERSION=1.0.1).
+  static const String appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.0');
+
+  /// Header identitas klien yang dikirim ke backend di setiap permintaan.
+  /// Dipakai Master Admin untuk memisahkan trafik aplikasi seluler vs web dan
+  /// melihat sebaran versi aplikasi yang masih dipakai di lapangan.
+  /// Tidak berisi data pribadi.
+  static const Map<String, String> clientHeaders = {
+    'X-Aplikasi': 'smart-se2026-mobile',
+    'X-Aplikasi-Versi': appVersion,
+  };
 }

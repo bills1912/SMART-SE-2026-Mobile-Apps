@@ -73,6 +73,7 @@ class ApiService {
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(minutes: 5),
       headers: {
+        ...AppConfig.clientHeaders,
         'Content-Type': 'application/json',
         'Accept': 'application/json',
       },

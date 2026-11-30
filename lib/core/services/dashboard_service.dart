@@ -18,6 +18,7 @@ class DashboardService {
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 90),
       headers: {
+        ...AppConfig.clientHeaders,
         'Content-Type': 'application/json',
         'Accept': 'application/json',
       },

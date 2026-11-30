@@ -18,6 +18,7 @@ class PalutaApiService {
       // dashboard_service.dart yang sudah lebih dulu ada di aplikasi ini.
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 60),
+      headers: {...AppConfig.clientHeaders},
     ));
 
     _dio.interceptors.add(InterceptorsWrapper(

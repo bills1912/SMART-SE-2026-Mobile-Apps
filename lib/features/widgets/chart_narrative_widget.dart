@@ -141,6 +141,7 @@ class _ChartNarrativeWidgetState extends State<ChartNarrativeWidget> {
       connectTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(minutes: 10),
       headers: {
+        ...AppConfig.clientHeaders,
         'Content-Type': 'application/json',
         if (token != null) 'Authorization': 'Bearer $token',
       },
