@@ -1,4 +1,5 @@
 import '../utils/app_logger.dart';
+import '../utils/waktu_server.dart';
 
 /// Enum for data sources - matches backend DataSource
 enum DataSource {
@@ -137,7 +138,7 @@ class VisualizationConfig {
       config: json['config'] is Map ? Map<String, dynamic>.from(json['config']) : {},
       data: json['data'] is Map ? Map<String, dynamic>.from(json['data']) : {},
       createdAt: json['created_at'] != null
-          ? DateTime.tryParse(json['created_at'].toString())
+          ? waktuServer(json['created_at'])
           : null,
     );
   }
@@ -149,7 +150,7 @@ class VisualizationConfig {
       'title': title,
       'config': config,
       'data': data,
-      'created_at': createdAt?.toIso8601String(),
+      'created_at': createdAt?.toUtc().toIso8601String(),
     };
   }
 
@@ -238,7 +239,7 @@ class PolicyInsight {
           : [],
       category: PolicyCategory.fromString(json['category']),
       createdAt: json['created_at'] != null
-          ? DateTime.tryParse(json['created_at'].toString())
+          ? waktuServer(json['created_at'])
           : null,
     );
   }
@@ -250,7 +251,7 @@ class PolicyInsight {
       'confidence_score': confidenceScore,
       'supporting_data_ids': supportingDataIds,
       'category': category.value,
-      'created_at': createdAt?.toIso8601String(),
+      'created_at': createdAt?.toUtc().toIso8601String(),
     };
   }
 }
@@ -299,7 +300,7 @@ class PolicyRecommendation {
           ? List<String>.from(json['supporting_data_ids'])
           : [],
       createdAt: json['created_at'] != null
-          ? DateTime.tryParse(json['created_at'].toString())
+          ? waktuServer(json['created_at'])
           : null,
     );
   }
@@ -315,7 +316,7 @@ class PolicyRecommendation {
       'implementation_steps': implementationSteps,
       'supporting_insights': supportingInsights,
       'supporting_data_ids': supportingDataIds,
-      'created_at': createdAt?.toIso8601String(),
+      'created_at': createdAt?.toUtc().toIso8601String(),
     };
   }
 
@@ -376,7 +377,7 @@ class ChatMessage {
           .toList()
           : null,
       timestamp: json['timestamp'] != null
-          ? DateTime.tryParse(json['timestamp'].toString()) ?? DateTime.now()
+          ? waktuServer(json['timestamp']) ?? DateTime.now()
           : DateTime.now(),
     );
   }
@@ -390,7 +391,7 @@ class ChatMessage {
       'visualizations': visualizations?.map((v) => v.toJson()).toList(),
       'insights': insights,
       'policies': policies?.map((p) => p.toJson()).toList(),
-      'timestamp': timestamp.toIso8601String(),
+      'timestamp': timestamp.toUtc().toIso8601String(),
     };
   }
 
@@ -461,10 +462,10 @@ class ChatSession {
       title: json['title']?.toString() ?? 'Policy Analysis Session',
       messages: parsedMessages,
       createdAt: json['created_at'] != null
-          ? DateTime.tryParse(json['created_at'].toString()) ?? DateTime.now()
+          ? waktuServer(json['created_at']) ?? DateTime.now()
           : DateTime.now(),
       updatedAt: json['updated_at'] != null
-          ? DateTime.tryParse(json['updated_at'].toString()) ?? DateTime.now()
+          ? waktuServer(json['updated_at']) ?? DateTime.now()
           : DateTime.now(),
       metadata: json['metadata'] is Map
           ? Map<String, dynamic>.from(json['metadata'])
@@ -479,8 +480,8 @@ class ChatSession {
       'user_id': userId,
       'title': title,
       'messages': messages.map((m) => m.toJson()).toList(),
-      'created_at': createdAt.toIso8601String(),
-      'updated_at': updatedAt.toIso8601String(),
+      'created_at': createdAt.toUtc().toIso8601String(),
+      'updated_at': updatedAt.toUtc().toIso8601String(),
       'metadata': metadata,
     };
   }
@@ -612,7 +613,7 @@ class HealthStatus {
       aiAnalyzer: json['ai_analyzer'] ?? 'unknown',
       scrapingStatus: json['scraping_status'] ?? 'idle',
       lastScraping: json['last_scraping'] != null
-          ? DateTime.tryParse(json['last_scraping'].toString())
+          ? waktuServer(json['last_scraping'])
           : null,
       dataStats: json['data_stats'] is Map
           ? Map<String, dynamic>.from(json['data_stats'])

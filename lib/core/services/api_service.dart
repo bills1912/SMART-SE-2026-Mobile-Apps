@@ -3,6 +3,7 @@ import 'storage_service.dart';
 import '../models/chat_models.dart';
 import '../config/app_config.dart';
 import '../utils/app_logger.dart';
+import '../utils/waktu_server.dart';
 
 /// API Response models matching backend auth_models.py
 class AuthUser {
@@ -29,10 +30,10 @@ class AuthUser {
       name: json['name'] ?? '',
       picture: json['picture'],
       createdAt: json['created_at'] != null
-          ? DateTime.tryParse(json['created_at'].toString())
+          ? waktuServer(json['created_at'])
           : null,
       lastLogin: json['last_login'] != null
-          ? DateTime.tryParse(json['last_login'].toString())
+          ? waktuServer(json['last_login'])
           : null,
     );
   }

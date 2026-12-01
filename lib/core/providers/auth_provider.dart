@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import '../services/storage_service.dart';
 import '../utils/app_logger.dart';
+import '../utils/waktu_server.dart';
 
 /// User model matching backend auth_models.py User
 class AppUser {
@@ -28,10 +29,10 @@ class AppUser {
       name: json['name'] ?? '',
       picture: json['picture'],
       createdAt: json['created_at'] != null
-          ? DateTime.tryParse(json['created_at'].toString())
+          ? waktuServer(json['created_at'])
           : null,
       lastLogin: json['last_login'] != null
-          ? DateTime.tryParse(json['last_login'].toString())
+          ? waktuServer(json['last_login'])
           : null,
     );
   }
@@ -42,8 +43,8 @@ class AppUser {
       'email': email,
       'name': name,
       'picture': picture,
-      'created_at': createdAt?.toIso8601String(),
-      'last_login': lastLogin?.toIso8601String(),
+      'created_at': createdAt?.toUtc().toIso8601String(),
+      'last_login': lastLogin?.toUtc().toIso8601String(),
     };
   }
 }

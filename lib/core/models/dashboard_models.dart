@@ -1,4 +1,5 @@
 import 'chat_models.dart';
+import '../utils/waktu_server.dart';
 
 // ─── Analysis type enum ───────────────────────────────────────────────────────
 
@@ -231,7 +232,7 @@ class RecentAnalysis {
       sessionId: json['id']?.toString() ?? '',
       title: json['title']?.toString() ?? 'Analisis',
       updatedAt: json['updated_at'] != null
-          ? DateTime.tryParse(json['updated_at'].toString()) ?? DateTime.now()
+          ? waktuServer(json['updated_at']) ?? DateTime.now()
           : DateTime.now(),
       messageCount: json['message_count'] is int
           ? json['message_count']
