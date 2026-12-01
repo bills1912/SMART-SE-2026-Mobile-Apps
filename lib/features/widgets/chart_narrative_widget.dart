@@ -14,15 +14,16 @@ import '../../../core/config/app_config.dart';
 //
 // Cara kerja:
 //   1. Bangun ringkasan teks dari data chart (VisualizationConfig)
-//   2. Kirim ke /api/chat backend Railway — Gemini yang menjawab
-//   3. Ambil field 'message' dari response
+//   2. Kirim ke /api/chart-narrative di backend — satu panggilan model bahasa
+//      (Claude/Gemini, sesuai pengaturan backend), tidak membuat sesi chat baru
+//   3. Ambil field 'narrative' dari response
 //   4. Cache per visualization.id agar tidak re-fetch saat rebuild
 //   5. Tampilkan dengan efek typewriter + blinking cursor
 //
-// Kenapa pakai /api/chat, bukan Anthropic langsung?
-//   Backend sudah pakai Gemini (gemini-2.5-flash di Railway).
-//   Memanggil /api/chat konsisten, tidak butuh API key baru di Flutter,
-//   dan model yang dipakai selalu sama dengan analisis utama.
+// Kenapa lewat backend, bukan langsung ke penyedia model?
+//   Kunci API tetap aman di server, dan model yang dipakai selalu sama
+//   dengan analisis utama. Endpoint khusus ini jauh lebih cepat daripada
+//   /api/chat (yang menjalankan pipeline analisis penuh untuk setiap chart).
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// In-memory cache: visualization.id → narasi
@@ -138,7 +139,7 @@ class _ChartNarrativeWidgetState extends State<ChartNarrativeWidget> {
     final dio = Dio(BaseOptions(
       baseUrl: backendUrl,
       connectTimeout: const Duration(seconds: 30),
-      receiveTimeout: const Duration(minutes: 10),
+      receiveTimeout: const Duration(minutes: 2),
       headers: {
         ...AppConfig.clientHeaders,
         'Content-Type': 'application/json',
@@ -146,56 +147,23 @@ class _ChartNarrativeWidgetState extends State<ChartNarrativeWidget> {
       },
     ));
 
-    final prompt = _buildPrompt();
-
-    // POST ke /api/chat — Gemini di backend yang menjawab
-    final response = await dio.post('/chat', data: {
-      'message': prompt,
-      // Tidak kirim session_id → session ephemeral, tidak masuk riwayat user
-      'include_visualizations': false,
-      'include_insights': false,
-      'include_policies': false,
+    final ctx = widget.parentMessageContext;
+    final response = await dio.post('/chart-narrative', data: {
+      'judul': widget.visualization.title,
+      'tipe': widget.visualization.chartType,
+      'ringkasan': _buildChartSummary(),
+      if (ctx != null && ctx.isNotEmpty)
+        'konteks': ctx.length > 400 ? ctx.substring(0, 400) : ctx,
     });
 
     if (response.statusCode != 200) {
       throw Exception('Backend returned ${response.statusCode}');
     }
 
-    final message = (response.data['message'] as String?)?.trim() ?? '';
-    if (message.isEmpty) throw Exception('Empty message from backend');
+    final narasi = (response.data['narrative'] as String?)?.trim() ?? '';
+    if (narasi.isEmpty) throw Exception('Empty narrative from backend');
 
-    return message;
-  }
-
-  // ── Prompt ────────────────────────────────────────────────────────────────
-
-  String _buildPrompt() {
-    final summary = _buildChartSummary();
-
-    // Potong konteks agar tidak terlalu panjang
-    final ctx = widget.parentMessageContext;
-    final ctxPart = (ctx != null && ctx.isNotEmpty)
-        ? '\n\nKonteks analisis sebelumnya:\n${ctx.substring(0, ctx.length > 400 ? 400 : ctx.length)}'
-        : '';
-
-    return '''Kamu adalah analis data Sensus Ekonomi Indonesia (BPS).
-Tugas SATU-SATUNYA: tulis interpretasi singkat dari data chart berikut.
-
-Data chart:
-$summary$ctxPart
-
-Aturan WAJIB:
-- Tulis 2-3 kalimat saja, tidak lebih
-- Mulai LANGSUNG dengan temuan utama (jangan awali dengan "Chart ini" atau "Berdasarkan data")
-- Wajib menyebut angka atau nama spesifik dari data
-- Bahasa Indonesia yang mudah dipahami orang awam
-- Sertakan satu hal yang perlu diperhatikan atau implikasi singkat
-- JANGAN tambahkan heading, bullet, bold, atau formatting apapun
-
-Contoh yang benar:
-"Jawa Timur memimpin dengan 4,6 juta unit usaha, hampir dua kali lipat DKI Jakarta. Tiga provinsi teratas menguasai 47% dari total nasional, menandakan konsentrasi ekonomi yang tinggi di Pulau Jawa."
-
-Tulis interpretasimu:''';
+    return narasi;
   }
 
   // ── Chart Summary Builder ─────────────────────────────────────────────────
@@ -299,11 +267,13 @@ Tulis interpretasimu:''';
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            'Gemini sedang menganalisis chart...',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.primaryOrange,
-              fontStyle: FontStyle.italic,
+          Expanded(
+            child: Text(
+              'Model sedang menganalisis interpretasi...',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: AppColors.primaryOrange,
+                fontStyle: FontStyle.italic,
+              ),
             ),
           ),
         ],

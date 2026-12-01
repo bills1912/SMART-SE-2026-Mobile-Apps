@@ -130,7 +130,8 @@ class _VisualizationCardState extends State<VisualizationCard> {
             // Chart canvas
             Container(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              height: 280,
+              // Pie chart menyesuaikan tinggi sendiri (grafik + legenda di bawahnya)
+              height: widget.visualization.chartType == 'pie' ? null : 280,
               child: _buildChart(isDark),
             ),
 
@@ -524,155 +525,101 @@ class _VisualizationCardState extends State<VisualizationCard> {
   }
 
   Widget _buildPieChart(bool isDark, List<Map<String, dynamic>> data) {
-    final colors = [
-      const Color(0xFFE74C3C),
-      const Color(0xFF3498DB),
-      const Color(0xFF2ECC71),
-      const Color(0xFFF39C12),
-      const Color(0xFF9B59B6),
-      const Color(0xFF1ABC9C),
-      const Color(0xFFE67E22),
-      const Color(0xFF34495E),
+    const colors = [
+      Color(0xFFE74C3C),
+      Color(0xFF3498DB),
+      Color(0xFF2ECC71),
+      Color(0xFFF39C12),
+      Color(0xFF9B59B6),
+      Color(0xFF1ABC9C),
+      Color(0xFFE67E22),
+      Color(0xFF34495E),
     ];
+    const warnaLainnya = Color(0xFF95A5A6);
+    const maksIrisan = 8;
 
-    final sections = <PieChartSectionData>[];
-    double total = 0;
+    // Urutkan dari terbesar agar irisan, warna, dan legenda selalu sejajar
+    final urut = [...data]..sort((a, b) => _getValue(b).compareTo(_getValue(a)));
+    final total = urut.fold<double>(0, (t, d) => t + _getValue(d));
 
-    for (final item in data) {
-      total += _getValue(item);
+    final butir = <({String label, double nilai, Color warna})>[];
+    for (int i = 0; i < urut.length && i < maksIrisan; i++) {
+      butir.add((label: _getLabel(urut[i], i), nilai: _getValue(urut[i]), warna: colors[i % colors.length]));
+    }
+    if (urut.length > maksIrisan) {
+      final sisa = urut.skip(maksIrisan).fold<double>(0, (t, d) => t + _getValue(d));
+      butir.add((label: 'Lainnya', nilai: sisa, warna: warnaLainnya));
     }
 
-    for (int i = 0; i < data.length && i < 8; i++) {
-      final item = data[i];
-      final value = _getValue(item);
-      final percentage = total > 0 ? (value / total * 100) : 0;
+    final warnaTeks = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final gayaLegenda = Theme.of(context).textTheme.labelSmall?.copyWith(color: warnaTeks, height: 1.3);
 
-      sections.add(
-        PieChartSectionData(
-          color: colors[i % colors.length],
-          value: value,
-          title: percentage >= 5
-              ? '${percentage.toStringAsFixed(1)}%'
-              : '',
-          radius: 80,
-          titleStyle: const TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-      );
-    }
-
-    if (data.length > 8) {
-      double othersTotal = 0;
-      for (int i = 8; i < data.length; i++) {
-        othersTotal += _getValue(data[i]);
-      }
-      final percentage = total > 0 ? (othersTotal / total * 100) : 0;
-      sections.add(
-        PieChartSectionData(
-          color: const Color(0xFF95A5A6),
-          value: othersTotal,
-          title: percentage >= 5
-              ? '${percentage.toStringAsFixed(1)}%'
-              : '',
-          radius: 80,
-          titleStyle: const TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-      );
-    }
-
-    return Row(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          flex: 2,
-          child: PieChart(
-            PieChartData(
-              sectionsSpace: 2,
-              centerSpaceRadius: 35,
-              sections: sections,
-            ),
+        // Ukuran pie dihitung dari ruang yang tersedia, jadi tidak pernah keluar dari kartu
+        SizedBox(
+          height: 210,
+          child: LayoutBuilder(
+            builder: (context, c) {
+              final diameter = (c.maxWidth < c.maxHeight ? c.maxWidth : c.maxHeight) - 8;
+              final jariLuar = diameter / 2;
+              final lubang = jariLuar * 0.38;
+              final tebal = jariLuar - lubang;
+              return PieChart(
+                PieChartData(
+                  sectionsSpace: 2,
+                  centerSpaceRadius: lubang,
+                  startDegreeOffset: -90,
+                  sections: [
+                    for (final b in butir)
+                      PieChartSectionData(
+                        color: b.warna,
+                        value: b.nilai,
+                        radius: tebal,
+                        title: total > 0 && b.nilai / total >= 0.06
+                            ? '${(b.nilai / total * 100).toStringAsFixed(1)}%'
+                            : '',
+                        titlePositionPercentageOffset: 0.55,
+                        titleStyle: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          shadows: [Shadow(color: Colors.black38, blurRadius: 2)],
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+        const SizedBox(height: 14),
+        // Legenda di bawah grafik: label lengkap + persentase, rapi di layar sempit
+        for (final b in butir)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ...data.take(8).toList().asMap().entries.map((entry) {
-                  final index = entry.key;
-                  final item = entry.value;
-                  final label = _getLabel(item, index);
-
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 12,
-                          height: 12,
-                          decoration: BoxDecoration(
-                            color: colors[index % colors.length],
-                            borderRadius: BorderRadius.circular(3),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            _truncateLabel(label, 15),
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelSmall
-                                ?.copyWith(
-                              color: isDark
-                                  ? AppColors.darkTextSecondary
-                                  : AppColors.lightTextSecondary,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }),
-                if (data.length > 8)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 12,
-                          height: 12,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF95A5A6),
-                            borderRadius: BorderRadius.circular(3),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'Lainnya',
-                          style:
-                          Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: isDark
-                                ? AppColors.darkTextSecondary
-                                : AppColors.lightTextSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                Container(
+                  width: 10,
+                  height: 10,
+                  margin: const EdgeInsets.only(top: 3),
+                  decoration: BoxDecoration(color: b.warna, borderRadius: BorderRadius.circular(3)),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(b.label, style: gayaLegenda, maxLines: 2, overflow: TextOverflow.ellipsis),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  total > 0 ? '${(b.nilai / total * 100).toStringAsFixed(1)}%' : '-',
+                  style: gayaLegenda?.copyWith(fontWeight: FontWeight.w600),
+                ),
               ],
             ),
           ),
-        ),
       ],
     );
   }
