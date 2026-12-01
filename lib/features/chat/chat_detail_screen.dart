@@ -190,7 +190,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            (isDark ? AppColors.darkBackground : Colors.white).withOpacity(0),
+            (isDark ? AppColors.darkBackground : Colors.white).withValues(alpha: 0),
             isDark ? AppColors.darkBackground : Colors.white,
           ],
         ),
@@ -206,7 +206,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -246,7 +246,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                           height: 36,
                           decoration: BoxDecoration(
                             color: _isRecording 
-                                ? AppColors.error.withOpacity(0.1)
+                                ? AppColors.error.withValues(alpha: 0.1)
                                 : Colors.transparent,
                             borderRadius: BorderRadius.circular(18),
                           ),

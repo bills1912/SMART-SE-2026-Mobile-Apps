@@ -198,6 +198,7 @@ class _ChatSidebarState extends State<ChatSidebar>
     });
     if (_showSearch) {
       Future.delayed(const Duration(milliseconds: 100), () {
+        if (!mounted) return;
         FocusScope.of(context).requestFocus(FocusNode());
       });
     }
@@ -252,8 +253,10 @@ class _ChatSidebarState extends State<ChatSidebar>
       ),
     );
     if (confirmed == true) {
+      if (!mounted) return;
       final chatProvider = context.read<ChatProvider>();
       await chatProvider.deleteSessions(_selectedSessions.toList());
+      if (!mounted) return;
       setState(() {
         _isSelectionMode = false;
         _selectedSessions.clear();
@@ -271,8 +274,10 @@ class _ChatSidebarState extends State<ChatSidebar>
       ),
     );
     if (confirmed == true) {
+      if (!mounted) return;
       final chatProvider = context.read<ChatProvider>();
       await chatProvider.deleteAllSessions();
+      if (!mounted) return;
       setState(() => _showActions = false);
     }
   }
@@ -434,11 +439,11 @@ class _ChatSidebarState extends State<ChatSidebar>
           margin: const EdgeInsets.symmetric(horizontal: 2),
           decoration: BoxDecoration(
             color: active
-                ? AppColors.primaryOrange.withOpacity(0.12)
+                ? AppColors.primaryOrange.withValues(alpha: 0.12)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(10),
             border: active
-                ? Border.all(color: AppColors.primaryOrange.withOpacity(0.3))
+                ? Border.all(color: AppColors.primaryOrange.withValues(alpha: 0.3))
                 : null,
           ),
           child: Stack(
@@ -485,7 +490,7 @@ class _ChatSidebarState extends State<ChatSidebar>
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: _searchController.text.isNotEmpty
-                ? AppColors.primaryOrange.withOpacity(0.4)
+                ? AppColors.primaryOrange.withValues(alpha: 0.4)
                 : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
           ),
         ),
@@ -547,7 +552,7 @@ class _ChatSidebarState extends State<ChatSidebar>
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: isDark
-            ? AppColors.darkCard.withOpacity(0.8)
+            ? AppColors.darkCard.withValues(alpha: 0.8)
             : AppColors.lightBackground,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
@@ -667,9 +672,9 @@ class _ChatSidebarState extends State<ChatSidebar>
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 decoration: BoxDecoration(
-                  color: AppColors.error.withOpacity(0.08),
+                  color: AppColors.error.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AppColors.error.withOpacity(0.2)),
+                  border: Border.all(color: AppColors.error.withValues(alpha: 0.2)),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -712,12 +717,12 @@ class _ChatSidebarState extends State<ChatSidebar>
         ),
         decoration: BoxDecoration(
           color: selected
-              ? AppColors.primaryOrange.withOpacity(0.15)
+              ? AppColors.primaryOrange.withValues(alpha: 0.15)
               : (isDark ? AppColors.darkSurface : Colors.white),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: selected
-                ? AppColors.primaryOrange.withOpacity(0.5)
+                ? AppColors.primaryOrange.withValues(alpha: 0.5)
                 : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
             width: selected ? 1.5 : 1,
           ),
@@ -746,7 +751,7 @@ class _ChatSidebarState extends State<ChatSidebar>
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: _filters.provinceFilter != null
-              ? AppColors.primaryOrange.withOpacity(0.4)
+              ? AppColors.primaryOrange.withValues(alpha: 0.4)
               : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
         ),
       ),
@@ -873,10 +878,10 @@ class _ChatSidebarState extends State<ChatSidebar>
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: BoxDecoration(
-          color: AppColors.primaryOrange.withOpacity(0.12),
+          color: AppColors.primaryOrange.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-              color: AppColors.primaryOrange.withOpacity(0.35), width: 1),
+              color: AppColors.primaryOrange.withValues(alpha: 0.35), width: 1),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1008,7 +1013,7 @@ class _ChatSidebarState extends State<ChatSidebar>
               height: 40,
               gradient: LinearGradient(colors: [
                 AppColors.error,
-                AppColors.error.withOpacity(0.8),
+                AppColors.error.withValues(alpha: 0.8),
               ]),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -1208,10 +1213,10 @@ class _ChatSidebarState extends State<ChatSidebar>
                   padding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryOrange.withOpacity(0.1),
+                    color: AppColors.primaryOrange.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                        color: AppColors.primaryOrange.withOpacity(0.3)),
+                        color: AppColors.primaryOrange.withValues(alpha: 0.3)),
                   ),
                   child: const Text(
                     'Hapus semua filter',
@@ -1328,14 +1333,14 @@ class _ChatSidebarState extends State<ChatSidebar>
             padding: const EdgeInsets.all(11),
             decoration: BoxDecoration(
               color: isActive && !_isSelectionMode
-                  ? AppColors.primaryOrange.withOpacity(isDark ? 0.12 : 0.07)
+                  ? AppColors.primaryOrange.withValues(alpha: isDark ? 0.12 : 0.07)
                   : isSelected
-                  ? AppColors.primaryOrange.withOpacity(0.15)
+                  ? AppColors.primaryOrange.withValues(alpha: 0.15)
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: isActive && !_isSelectionMode
-                    ? AppColors.primaryOrange.withOpacity(0.3)
+                    ? AppColors.primaryOrange.withValues(alpha: 0.3)
                     : isSelected
                     ? AppColors.primaryOrange
                     : Colors.transparent,
@@ -1511,7 +1516,7 @@ class _ChatSidebarState extends State<ChatSidebar>
           fontSize: 12,
           fontWeight: FontWeight.w700,
           color: AppColors.primaryOrange,
-          backgroundColor: AppColors.primaryOrange.withOpacity(0.12),
+          backgroundColor: AppColors.primaryOrange.withValues(alpha: 0.12),
         ),
       ));
       start = idx + query.length;
@@ -1649,7 +1654,7 @@ class _ChatSidebarState extends State<ChatSidebar>
         'Tindakan ini tidak dapat dibatalkan.',
       ),
     );
-    if (confirmed == true) {
+    if (confirmed == true && mounted) {
       final chatProvider = context.read<ChatProvider>();
       await chatProvider.deleteSession(sessionId);
     }
@@ -1668,7 +1673,7 @@ class _ChatSidebarState extends State<ChatSidebar>
             height: 40,
             decoration: BoxDecoration(
               color: (isDestructive ? AppColors.error : AppColors.warning)
-                  .withOpacity(0.1),
+                  .withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(Icons.warning_amber_rounded,

@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/providers/auth_provider.dart';
 import '../../core/providers/chat_provider.dart';
 import '../../core/providers/theme_provider.dart';
-import '../widgets/gradient_button.dart';
-import '../widgets/custom_text_field.dart';
 import '../widgets/pdf_export_button.dart';
 import 'widgets/chat_sidebar.dart';
 import 'widgets/chat_message_list.dart';
@@ -125,8 +121,15 @@ class _ChatScreenState extends State<ChatScreen> {
     final realMessages =
     messages.where((m) => !m.id.startsWith('welcome_')).toList();
 
-    return WillPopScope(
-      onWillPop: _onWillPop,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final bolehKembali = await _onWillPop();
+        if (bolehKembali && context.mounted && Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        }
+      },
       child: Scaffold(
         key: _scaffoldKey,
         drawer: ChatSidebar(
@@ -298,7 +301,7 @@ class _ChatScreenState extends State<ChatScreen> {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            (isDark ? AppColors.darkBackground : Colors.white).withOpacity(0),
+            (isDark ? AppColors.darkBackground : Colors.white).withValues(alpha: 0),
             isDark ? AppColors.darkBackground : Colors.white,
           ],
         ),
@@ -315,7 +318,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -357,7 +360,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           height: 36,
                           decoration: BoxDecoration(
                             color: _isRecording
-                                ? AppColors.error.withOpacity(0.1)
+                                ? AppColors.error.withValues(alpha: 0.1)
                                 : Colors.transparent,
                             borderRadius: BorderRadius.circular(18),
                           ),

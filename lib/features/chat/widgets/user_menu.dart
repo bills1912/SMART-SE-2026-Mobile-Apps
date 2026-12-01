@@ -83,7 +83,7 @@ class _UserMenuState extends State<UserMenu> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -352,7 +352,7 @@ class _UserMenuState extends State<UserMenu> {
             width: 32,
             height: 32,
             decoration: BoxDecoration(
-              color: AppColors.primaryOrange.withOpacity(0.1),
+              color: AppColors.primaryOrange.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(
@@ -439,6 +439,7 @@ class _UserMenuState extends State<UserMenu> {
     if (confirmed == true && mounted) {
       final authProvider = context.read<AuthProvider>();
       await authProvider.logout();
+      if (!mounted) return;
       Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
     }
   }
@@ -464,12 +465,12 @@ class _UserMenuState extends State<UserMenu> {
           height: 40,
           decoration: BoxDecoration(
             color: _isOpen
-                ? AppColors.primaryOrange.withOpacity(0.1)
+                ? AppColors.primaryOrange.withValues(alpha: 0.1)
                 : (isDark ? AppColors.darkCard : AppColors.lightSurface),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: _isOpen
-                  ? AppColors.primaryOrange.withOpacity(0.3)
+                  ? AppColors.primaryOrange.withValues(alpha: 0.3)
                   : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
             ),
           ),

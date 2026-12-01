@@ -28,12 +28,12 @@ class _PolicyCardState extends State<PolicyCard> {
         color: isDark ? AppColors.darkCard : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: _getPriorityColor().withOpacity(0.3),
+          color: _getPriorityColor().withValues(alpha: 0.3),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: _getPriorityColor().withOpacity(0.1),
+            color: _getPriorityColor().withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -55,7 +55,7 @@ class _PolicyCardState extends State<PolicyCard> {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: _getPriorityColor().withOpacity(0.1),
+                      color: _getPriorityColor().withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
@@ -220,10 +220,10 @@ class _PolicyCardState extends State<PolicyCard> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: _getPriorityColor().withOpacity(0.1),
+        color: _getPriorityColor().withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: _getPriorityColor().withOpacity(0.3),
+          color: _getPriorityColor().withValues(alpha: 0.3),
         ),
       ),
       child: Row(

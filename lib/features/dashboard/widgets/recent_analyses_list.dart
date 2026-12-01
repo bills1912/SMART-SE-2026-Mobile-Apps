@@ -62,7 +62,7 @@ class RecentAnalysesList extends StatelessWidget {
               .animate(onPlay: (c) => c.repeat())
               .shimmer(
               duration: 1200.ms,
-              color: Colors.white.withOpacity(0.05)),
+              color: Colors.white.withValues(alpha: 0.05)),
         ),
       ),
     );
@@ -146,7 +146,7 @@ class _RecentItemState extends State<_RecentItem> {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 6,
                 offset: const Offset(0, 2),
               ),
@@ -160,8 +160,8 @@ class _RecentItemState extends State<_RecentItem> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      AppColors.primaryRed.withOpacity(0.15),
-                      AppColors.primaryOrange.withOpacity(0.15),
+                      AppColors.primaryRed.withValues(alpha: 0.15),
+                      AppColors.primaryOrange.withValues(alpha: 0.15),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(11),

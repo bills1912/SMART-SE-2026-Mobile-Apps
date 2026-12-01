@@ -82,12 +82,10 @@ class AppTheme {
         primary: AppColors.primaryRed,
         secondary: AppColors.primaryOrange,
         surface: AppColors.lightSurface,
-        background: AppColors.lightBackground,
         error: AppColors.error,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
         onSurface: AppColors.lightTextPrimary,
-        onBackground: AppColors.lightTextPrimary,
       ),
       textTheme: _textTheme(AppColors.lightTextPrimary, AppColors.lightTextSecondary),
       appBarTheme: const AppBarTheme(
@@ -154,12 +152,10 @@ class AppTheme {
         primary: AppColors.primaryRed,
         secondary: AppColors.primaryOrange,
         surface: AppColors.darkSurface,
-        background: AppColors.darkBackground,
         error: AppColors.error,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
         onSurface: AppColors.darkTextPrimary,
-        onBackground: AppColors.darkTextPrimary,
       ),
       textTheme: _textTheme(AppColors.darkTextPrimary, AppColors.darkTextSecondary),
       appBarTheme: const AppBarTheme(
@@ -308,7 +304,7 @@ class AppDecorations {
     gradient: AppColors.glassGradient,
     borderRadius: BorderRadius.circular(16),
     border: Border.all(
-      color: Colors.white.withOpacity(0.1),
+      color: Colors.white.withValues(alpha: 0.1),
       width: 1,
     ),
   );
@@ -318,7 +314,7 @@ class AppDecorations {
     borderRadius: BorderRadius.circular(12),
     boxShadow: [
       BoxShadow(
-        color: AppColors.primaryRed.withOpacity(0.3),
+        color: AppColors.primaryRed.withValues(alpha: 0.3),
         blurRadius: 12,
         offset: const Offset(0, 4),
       ),
@@ -335,7 +331,7 @@ class AppDecorations {
         offset: const Offset(-5, -5),
       ),
       BoxShadow(
-        color: Colors.black.withOpacity(0.1),
+        color: Colors.black.withValues(alpha: 0.1),
         blurRadius: 10,
         offset: const Offset(5, 5),
       ),
@@ -347,12 +343,12 @@ class AppDecorations {
     borderRadius: BorderRadius.circular(radius),
     boxShadow: [
       BoxShadow(
-        color: Colors.black.withOpacity(0.5),
+        color: Colors.black.withValues(alpha: 0.5),
         blurRadius: 10,
         offset: const Offset(5, 5),
       ),
       BoxShadow(
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         blurRadius: 10,
         offset: const Offset(-5, -5),
       ),

@@ -5,7 +5,6 @@ import '../services/storage_service.dart';
 import 'auth_provider.dart';
 import '../services/spatial_analysis_service.dart';
 import '../models/spatial_analysis_models.dart';
-import 'dart:convert';
 import '../utils/app_logger.dart';
 
 /// ChatProvider — manages chat sessions, messages, and spatial analysis.
@@ -401,8 +400,9 @@ class ChatProvider extends ChangeNotifier {
     try {
       if (!isBackendAvailable) {
         await checkBackendStatus();
-        if (!isBackendAvailable)
+        if (!isBackendAvailable) {
           throw Exception('Server sedang tidak tersedia');
+        }
       }
 
       final response = await _apiService.sendMessage(

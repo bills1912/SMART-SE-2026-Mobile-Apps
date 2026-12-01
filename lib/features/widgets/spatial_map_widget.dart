@@ -59,9 +59,9 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
         opaque: false,
         barrierDismissible: true,
         barrierColor: Colors.transparent,
-        pageBuilder: (_, __, ___) =>
+        pageBuilder: (_, _, _) =>
             SpatialFullscreenMap(result: widget.result),
-        transitionsBuilder: (_, anim, __, child) {
+        transitionsBuilder: (_, anim, _, child) {
           return FadeTransition(
             opacity: anim,
             child: SlideTransition(
@@ -130,7 +130,7 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
                         // Business location markers overlay
                         AnimatedBuilder(
                           animation: _pulseController,
-                          builder: (_, __) {
+                          builder: (_, _) {
                             return _buildMarkersLayer();
                           },
                         ),
@@ -170,7 +170,7 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: AppColors.primaryOrange.withOpacity(0.9),
+                          color: AppColors.primaryOrange.withValues(alpha: 0.9),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -233,7 +233,7 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
           },
           child: AnimatedBuilder(
             animation: _pulseController,
-            builder: (_, __) {
+            builder: (_, _) {
               return Stack(
                 alignment: Alignment.center,
                 children: [
@@ -244,7 +244,7 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
                       height: size + 10 + _pulseController.value * 8,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFFF97316).withOpacity(
+                        color: const Color(0xFFF97316).withValues(alpha: 
                             0.3 * (1 - _pulseController.value)),
                       ),
                     ),
@@ -254,7 +254,7 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
                     height: size + 6,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: color.withOpacity(0.25),
+                      color: color.withValues(alpha: 0.25),
                     ),
                   ),
                   // Main dot
@@ -266,7 +266,7 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
                       color: color,
                       boxShadow: [
                         BoxShadow(
-                          color: color.withOpacity(0.4),
+                          color: color.withValues(alpha: 0.4),
                           blurRadius: 4,
                           spreadRadius: 1,
                         ),
@@ -301,7 +301,7 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
             height: 28,
             child: AnimatedBuilder(
               animation: _pulseController,
-              builder: (_, __) => CustomPaint(
+              builder: (_, _) => CustomPaint(
                 painter: _StarPainter(
                   color: AppColors.primaryOrange,
                   pulseValue: _pulseController.value,
@@ -363,10 +363,10 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
             child: Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: AppColors.primaryOrange.withOpacity(0.1),
+                color: AppColors.primaryOrange.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
                 border:
-                Border.all(color: AppColors.primaryOrange.withOpacity(0.3)),
+                Border.all(color: AppColors.primaryOrange.withValues(alpha: 0.3)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -398,10 +398,10 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.primaryOrange.withOpacity(0.05),
+        color: AppColors.primaryOrange.withValues(alpha: 0.05),
         border: Border.symmetric(
           horizontal:
-          BorderSide(color: AppColors.primaryOrange.withOpacity(0.2)),
+          BorderSide(color: AppColors.primaryOrange.withValues(alpha: 0.2)),
         ),
       ),
       child: Row(
@@ -475,12 +475,12 @@ class _SpatialMapWidgetState extends State<SpatialMapWidget>
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
         decoration: BoxDecoration(
           color: active
-              ? AppColors.primaryOrange.withOpacity(0.12)
+              ? AppColors.primaryOrange.withValues(alpha: 0.12)
               : (isDark ? AppColors.darkSurface : AppColors.lightSurface),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: active
-                ? AppColors.primaryOrange.withOpacity(0.4)
+                ? AppColors.primaryOrange.withValues(alpha: 0.4)
                 : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
           ),
         ),
@@ -525,7 +525,7 @@ class _StarPainter extends CustomPainter {
       center,
       sz + 5 + pulseValue * 5,
       Paint()
-        ..color = color.withOpacity(0.18 * (1 - pulseValue * 0.4))
+        ..color = color.withValues(alpha: 0.18 * (1 - pulseValue * 0.4))
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
@@ -546,7 +546,7 @@ class _StarPainter extends CustomPainter {
     canvas.drawPath(
         path,
         Paint()
-          ..color = color.withOpacity(0.35)
+          ..color = color.withValues(alpha: 0.35)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
     canvas.drawPath(path, Paint()..color = color);
   }

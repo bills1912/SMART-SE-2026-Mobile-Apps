@@ -54,7 +54,7 @@ class _VisualizationCardState extends State<VisualizationCard> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -74,7 +74,7 @@ class _VisualizationCardState extends State<VisualizationCard> {
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: AppColors.primaryOrange.withOpacity(0.1),
+                      color: AppColors.primaryOrange.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(
@@ -490,8 +490,8 @@ class _VisualizationCardState extends State<VisualizationCard> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  AppColors.primaryOrange.withOpacity(0.3),
-                  AppColors.primaryOrange.withOpacity(0.0),
+                  AppColors.primaryOrange.withValues(alpha: 0.3),
+                  AppColors.primaryOrange.withValues(alpha: 0.0),
                 ],
               ),
             ),
@@ -690,7 +690,7 @@ class _VisualizationCardState extends State<VisualizationCard> {
           Icon(
             Icons.grid_on,
             size: 48,
-            color: AppColors.primaryOrange.withOpacity(0.5),
+            color: AppColors.primaryOrange.withValues(alpha: 0.5),
           ),
           const SizedBox(height: 12),
           Text(

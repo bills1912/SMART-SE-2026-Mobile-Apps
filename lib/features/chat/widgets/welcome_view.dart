@@ -43,7 +43,7 @@ class WelcomeView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.primaryRed.withOpacity(0.3),
+                    color: AppColors.primaryRed.withValues(alpha: 0.3),
                     blurRadius: 25,
                     offset: const Offset(0, 10),
                   ),
@@ -142,7 +142,7 @@ class WelcomeView extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -174,8 +174,8 @@ class WelcomeView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             decoration: BoxDecoration(
               color: isDark 
-                  ? AppColors.darkBackground.withOpacity(0.5)
-                  : AppColors.lightBackground.withOpacity(0.5),
+                  ? AppColors.darkBackground.withValues(alpha: 0.5)
+                  : AppColors.lightBackground.withValues(alpha: 0.5),
               borderRadius: const BorderRadius.only(
                 bottomLeft: Radius.circular(20),
                 bottomRight: Radius.circular(20),
@@ -191,7 +191,7 @@ class WelcomeView extends StatelessWidget {
                     height: 40,
                     decoration: BoxDecoration(
                       color: isRecording 
-                          ? AppColors.error.withOpacity(0.1)
+                          ? AppColors.error.withValues(alpha: 0.1)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(20),
                     ),
@@ -227,7 +227,7 @@ class WelcomeView extends StatelessWidget {
                       boxShadow: messageController.text.trim().isNotEmpty && !isLoading
                           ? [
                               BoxShadow(
-                                color: AppColors.primaryRed.withOpacity(0.3),
+                                color: AppColors.primaryRed.withValues(alpha: 0.3),
                                 blurRadius: 8,
                                 offset: const Offset(0, 2),
                               ),

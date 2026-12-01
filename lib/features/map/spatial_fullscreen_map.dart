@@ -64,7 +64,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
           // ── Frosted backdrop ────────────────────────────────────
           GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: Container(color: Colors.black.withOpacity(0.6)),
+            child: Container(color: Colors.black.withValues(alpha: 0.6)),
           ),
 
           // ── Main card ──────────────────────────────────────────
@@ -82,7 +82,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                          color: Colors.black.withOpacity(0.5),
+                          color: Colors.black.withValues(alpha: 0.5),
                           blurRadius: 40,
                           spreadRadius: 4)
                     ],
@@ -184,14 +184,14 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 color: _panelOpen
-                    ? AppColors.primaryOrange.withOpacity(0.1)
+                    ? AppColors.primaryOrange.withValues(alpha: 0.1)
                     : (isDark
                     ? AppColors.darkSurface
                     : AppColors.lightSurface),
                 borderRadius: BorderRadius.circular(7),
                 border: Border.all(
                     color: _panelOpen
-                        ? AppColors.primaryOrange.withOpacity(0.3)
+                        ? AppColors.primaryOrange.withValues(alpha: 0.3)
                         : (isDark
                         ? AppColors.darkBorder
                         : AppColors.lightBorder)),
@@ -262,7 +262,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                   ),
                   AnimatedBuilder(
                     animation: _pulseCtrl,
-                    builder: (_, __) => MarkerLayer(
+                    builder: (_, _) => MarkerLayer(
                       markers: _buildAllMarkers(),
                     ),
                   ),
@@ -303,7 +303,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
     return [
       fmap.Polyline(
         points: points,
-        color: const Color(0xFFF97316).withOpacity(0.4),
+        color: const Color(0xFFF97316).withValues(alpha: 0.4),
         strokeWidth: 2.0,
         isDotted: true,
       ),
@@ -353,7 +353,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: const Color(0xFFF97316)
-                          .withOpacity(0.3 * (1 - _pulseCtrl.value)),
+                          .withValues(alpha: 0.3 * (1 - _pulseCtrl.value)),
                     ),
                   ),
                 Container(
@@ -361,7 +361,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                   height: size + 8,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: color.withOpacity(0.22),
+                    color: color.withValues(alpha: 0.22),
                   ),
                 ),
                 Container(
@@ -372,7 +372,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                     color: color,
                     boxShadow: [
                       BoxShadow(
-                        color: color.withOpacity(0.4),
+                        color: color.withValues(alpha: 0.4),
                         blurRadius: 6,
                         spreadRadius: 1,
                       ),
@@ -415,7 +415,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
               },
               child: AnimatedBuilder(
                 animation: _pulseCtrl,
-                builder: (_, __) => CustomPaint(
+                builder: (_, _) => CustomPaint(
                   painter: _StarPainter(
                     color: AppColors.primaryOrange,
                     pulseValue: _pulseCtrl.value,
@@ -439,8 +439,8 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
         color: isDark
-            ? AppColors.darkSurface.withOpacity(0.8)
-            : Colors.white.withOpacity(0.7),
+            ? AppColors.darkSurface.withValues(alpha: 0.8)
+            : Colors.white.withValues(alpha: 0.7),
         border: Border(
             bottom: BorderSide(
                 color: isDark
@@ -514,12 +514,12 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
           color: active
-              ? AppColors.primaryOrange.withOpacity(0.12)
+              ? AppColors.primaryOrange.withValues(alpha: 0.12)
               : (isDark ? AppColors.darkCard : Colors.white),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: active
-                ? AppColors.primaryOrange.withOpacity(0.4)
+                ? AppColors.primaryOrange.withValues(alpha: 0.4)
                 : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
           ),
         ),
@@ -549,9 +549,9 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.primaryOrange.withOpacity(0.08),
+        color: AppColors.primaryOrange.withValues(alpha: 0.08),
         border: Border(
-          top: BorderSide(color: AppColors.primaryOrange.withOpacity(0.25)),
+          top: BorderSide(color: AppColors.primaryOrange.withValues(alpha: 0.25)),
         ),
       ),
       child: Row(
@@ -667,8 +667,8 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                 color:
                 isDark ? AppColors.darkDivider : AppColors.lightDivider)),
         color: isDark
-            ? AppColors.darkSurface.withOpacity(0.5)
-            : Colors.white.withOpacity(0.6),
+            ? AppColors.darkSurface.withValues(alpha: 0.5)
+            : Colors.white.withValues(alpha: 0.6),
       ),
       child: Row(
         children: tabs.asMap().entries.map((e) {
@@ -682,7 +682,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 decoration: BoxDecoration(
                   color: active
-                      ? AppColors.primaryOrange.withOpacity(0.12)
+                      ? AppColors.primaryOrange.withValues(alpha: 0.12)
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -764,7 +764,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
           color: isDark ? AppColors.darkCard : Colors.white,
           borderRadius: BorderRadius.circular(12),
           border:
-          Border.all(color: col.withOpacity(0.25), width: 1.2),
+          Border.all(color: col.withValues(alpha: 0.25), width: 1.2),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -775,7 +775,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                   width: 20,
                   height: 20,
                   decoration: BoxDecoration(
-                    color: col.withOpacity(0.15),
+                    color: col.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Center(
@@ -792,7 +792,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                             .textTheme
                             .labelMedium
                             ?.copyWith(fontWeight: FontWeight.w700))),
-                Text('${c.score.toStringAsFixed(0)}',
+                Text(c.score.toStringAsFixed(0),
                     style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
@@ -812,7 +812,7 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
               ),
             ),
             const SizedBox(height: 4),
-            Text(_fmt(c.totalUsaha) + ' usaha',
+            Text('${_fmt(c.totalUsaha)} usaha',
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: isDark
                         ? AppColors.darkTextTertiary
@@ -909,10 +909,10 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
                     padding: const EdgeInsets.symmetric(
                         horizontal: 5, vertical: 2),
                     decoration: BoxDecoration(
-                      color: typeColor.withOpacity(0.08),
+                      color: typeColor.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(6),
                       border:
-                      Border.all(color: typeColor.withOpacity(0.2)),
+                      Border.all(color: typeColor.withValues(alpha: 0.2)),
                     ),
                     child: Text(p,
                         style: TextStyle(
@@ -1071,10 +1071,10 @@ class _SpatialFullscreenMapState extends State<SpatialFullscreenMap>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.primaryOrange.withOpacity(0.06),
+        color: AppColors.primaryOrange.withValues(alpha: 0.06),
         border: Border(
             top: BorderSide(
-                color: AppColors.primaryOrange.withOpacity(0.2))),
+                color: AppColors.primaryOrange.withValues(alpha: 0.2))),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1229,7 +1229,7 @@ class _StarPainter extends CustomPainter {
       center,
       sz + 5 + pulseValue * 6,
       Paint()
-        ..color = color.withOpacity(0.18 * (1 - pulseValue * 0.4))
+        ..color = color.withValues(alpha: 0.18 * (1 - pulseValue * 0.4))
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
@@ -1248,7 +1248,7 @@ class _StarPainter extends CustomPainter {
     canvas.drawPath(
         path,
         Paint()
-          ..color = color.withOpacity(0.4)
+          ..color = color.withValues(alpha: 0.4)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
     canvas.drawPath(path, Paint()..color = color);
   }

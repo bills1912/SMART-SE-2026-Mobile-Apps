@@ -193,11 +193,11 @@ class _PdfExportSheetState extends State<PdfExportSheet> {
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppColors.primaryOrange.withOpacity(
+              color: AppColors.primaryOrange.withValues(alpha: 
                   isDark ? 0.12 : 0.06),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                  color: AppColors.primaryOrange.withOpacity(0.2)),
+                  color: AppColors.primaryOrange.withValues(alpha: 0.2)),
             ),
             child: Row(
               children: [
@@ -328,7 +328,7 @@ class _PdfExportSheetState extends State<PdfExportSheet> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: AppColors.error.withOpacity(0.08),
+                color: AppColors.error.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -386,12 +386,12 @@ class _OptionToggle extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: value
-              ? AppColors.primaryOrange.withOpacity(isDark ? 0.12 : 0.06)
+              ? AppColors.primaryOrange.withValues(alpha: isDark ? 0.12 : 0.06)
               : (isDark ? AppColors.darkSurface : AppColors.lightSurface),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: value
-                ? AppColors.primaryOrange.withOpacity(0.3)
+                ? AppColors.primaryOrange.withValues(alpha: 0.3)
                 : (isDark
                 ? AppColors.darkBorder
                 : AppColors.lightBorder),
@@ -524,9 +524,9 @@ class _SuccessBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.success.withOpacity(isDark ? 0.12 : 0.06),
+        color: AppColors.success.withValues(alpha: isDark ? 0.12 : 0.06),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.success.withOpacity(0.25)),
+        border: Border.all(color: AppColors.success.withValues(alpha: 0.25)),
       ),
       child: Row(
         children: [
@@ -534,7 +534,7 @@ class _SuccessBanner extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: AppColors.success.withOpacity(0.15),
+              color: AppColors.success.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(11),
             ),
             child: const Icon(Icons.check_circle_outline_rounded,
@@ -588,7 +588,7 @@ class _GradientButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryRed.withOpacity(0.3),
+              color: AppColors.primaryRed.withValues(alpha: 0.3),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),

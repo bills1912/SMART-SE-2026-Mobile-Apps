@@ -1,4 +1,3 @@
-import 'dart:math';
 
 /// Represents a single business/usaha location point
 class BusinessLocation {

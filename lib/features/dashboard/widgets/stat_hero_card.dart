@@ -34,11 +34,11 @@ class StatHeroCard extends StatelessWidget {
         color: isDark ? AppColors.darkCard : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: accentColor.withOpacity(isDark ? 0.3 : 0.15),
+          color: accentColor.withValues(alpha: isDark ? 0.3 : 0.15),
         ),
         boxShadow: [
           BoxShadow(
-            color: accentColor.withOpacity(0.08),
+            color: accentColor.withValues(alpha: 0.08),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -63,7 +63,7 @@ class StatHeroCard extends StatelessWidget {
               width: compact ? 32 : 38,
               height: compact ? 32 : 38,
               decoration: BoxDecoration(
-                color: accentColor.withOpacity(0.12),
+                color: accentColor.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
               child:
@@ -103,7 +103,7 @@ class StatHeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -163,6 +163,6 @@ class StatHeroCard extends StatelessWidget {
       ],
     )
         .animate(onPlay: (c) => c.repeat())
-        .shimmer(duration: 1200.ms, color: Colors.white.withOpacity(0.1));
+        .shimmer(duration: 1200.ms, color: Colors.white.withValues(alpha: 0.1));
   }
 }

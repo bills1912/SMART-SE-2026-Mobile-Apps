@@ -42,7 +42,7 @@ class _AnalysisCardState extends State<AnalysisCard> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -60,7 +60,7 @@ class _AnalysisCardState extends State<AnalysisCard> {
               height: 1,
               color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
             ),
-            _buildBody(context, isDark, result!),
+            _buildBody(context, isDark, result),
           ],
 
           // ── Loading state ─────────────────────────────────────────
@@ -169,7 +169,7 @@ class _AnalysisCardState extends State<AnalysisCard> {
               padding:
               const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.primaryOrange.withOpacity(0.1),
+                color: AppColors.primaryOrange.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Row(
@@ -214,7 +214,7 @@ class _AnalysisCardState extends State<AnalysisCard> {
           borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryRed.withOpacity(0.25),
+              color: AppColors.primaryRed.withValues(alpha: 0.25),
               blurRadius: 8,
               offset: const Offset(0, 3),
             ),
@@ -416,10 +416,10 @@ class _AnalysisCardState extends State<AnalysisCard> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.primaryOrange.withOpacity(isDark ? 0.1 : 0.05),
+        color: AppColors.primaryOrange.withValues(alpha: isDark ? 0.1 : 0.05),
         borderRadius: BorderRadius.circular(12),
         border:
-        Border.all(color: AppColors.primaryOrange.withOpacity(0.2)),
+        Border.all(color: AppColors.primaryOrange.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -488,9 +488,9 @@ class _AnalysisCardState extends State<AnalysisCard> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: priorityColor.withOpacity(isDark ? 0.1 : 0.05),
+        color: priorityColor.withValues(alpha: isDark ? 0.1 : 0.05),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: priorityColor.withOpacity(0.2)),
+        border: Border.all(color: priorityColor.withValues(alpha: 0.2)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -499,7 +499,7 @@ class _AnalysisCardState extends State<AnalysisCard> {
             width: 30,
             height: 30,
             decoration: BoxDecoration(
-              color: priorityColor.withOpacity(0.15),
+              color: priorityColor.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(Icons.policy_outlined,
@@ -535,7 +535,7 @@ class _AnalysisCardState extends State<AnalysisCard> {
             padding:
             const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: priorityColor.withOpacity(0.1),
+              color: priorityColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
@@ -606,7 +606,7 @@ class _AnalysisCardState extends State<AnalysisCard> {
       ),
     )
         .animate(onPlay: (c) => c.repeat())
-        .shimmer(duration: 1200.ms, color: Colors.white.withOpacity(0.08));
+        .shimmer(duration: 1200.ms, color: Colors.white.withValues(alpha: 0.08));
   }
 
   Widget _buildErrorBody(BuildContext context, bool isDark) {
@@ -615,7 +615,7 @@ class _AnalysisCardState extends State<AnalysisCard> {
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: AppColors.error.withOpacity(0.08),
+          color: AppColors.error.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(

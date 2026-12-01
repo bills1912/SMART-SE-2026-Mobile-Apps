@@ -206,14 +206,14 @@ class _MessageBubbleState extends State<MessageBubble> {
         boxShadow: widget.isUser
             ? [
           BoxShadow(
-            color: AppColors.primaryRed.withOpacity(0.2),
+            color: AppColors.primaryRed.withValues(alpha: 0.2),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ]
             : [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -392,12 +392,12 @@ class _MessageBubbleState extends State<MessageBubble> {
         color: isDark ? AppColors.darkCard : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: AppColors.primaryOrange.withOpacity(0.5),
+          color: AppColors.primaryOrange.withValues(alpha: 0.5),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryOrange.withOpacity(0.1),
+            color: AppColors.primaryOrange.withValues(alpha: 0.1),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -410,7 +410,7 @@ class _MessageBubbleState extends State<MessageBubble> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.primaryOrange.withOpacity(0.08),
+              color: AppColors.primaryOrange.withValues(alpha: 0.08),
               borderRadius:
               const BorderRadius.vertical(top: Radius.circular(14)),
             ),

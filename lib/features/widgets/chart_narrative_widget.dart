@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:dio/dio.dart';
@@ -371,7 +370,7 @@ Tulis interpretasimu:''';
           ),
 
           if (_isExpanded) ...[
-            Divider(height: 1, color: AppColors.primaryOrange.withOpacity(0.15)),
+            Divider(height: 1, color: AppColors.primaryOrange.withValues(alpha: 0.15)),
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               child: _TypewriterText(
@@ -410,9 +409,9 @@ Tulis interpretasimu:''';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: BoxDecoration(
-        color: AppColors.primaryOrange.withOpacity(isDark ? 0.12 : 0.07),
+        color: AppColors.primaryOrange.withValues(alpha: isDark ? 0.12 : 0.07),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.primaryOrange.withOpacity(0.2)),
+        border: Border.all(color: AppColors.primaryOrange.withValues(alpha: 0.2)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -442,9 +441,9 @@ Tulis interpretasimu:''';
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 16),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.error.withOpacity(0.06),
+        color: AppColors.error.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.error.withOpacity(0.2)),
+        border: Border.all(color: AppColors.error.withValues(alpha: 0.2)),
       ),
       child: Row(
         children: [
@@ -469,11 +468,11 @@ Tulis interpretasimu:''';
 
   BoxDecoration _deco(bool isDark) => BoxDecoration(
     color: isDark
-        ? AppColors.primaryOrange.withOpacity(0.06)
-        : AppColors.primaryOrange.withOpacity(0.04),
+        ? AppColors.primaryOrange.withValues(alpha: 0.06)
+        : AppColors.primaryOrange.withValues(alpha: 0.04),
     borderRadius: BorderRadius.circular(12),
     border: Border.all(
-        color: AppColors.primaryOrange.withOpacity(isDark ? 0.2 : 0.15)),
+        color: AppColors.primaryOrange.withValues(alpha: isDark ? 0.2 : 0.15)),
   );
 
   void _refresh() {
@@ -579,7 +578,7 @@ class _BlinkingCursorState extends State<_BlinkingCursor>
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _ctrl,
-      builder: (_, __) => Opacity(
+      builder: (_, _) => Opacity(
         opacity: _ctrl.value,
         child: Container(
           width: 2,

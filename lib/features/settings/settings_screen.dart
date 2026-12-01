@@ -3,7 +3,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/providers/theme_provider.dart';
-import '../../core/providers/auth_provider.dart';
 import '../../core/providers/chat_provider.dart';
 import '../widgets/glass_card.dart';
 
@@ -118,16 +117,20 @@ class SettingsScreen extends StatelessWidget {
 
     return GlassCard(
       padding: const EdgeInsets.all(4),
-      child: Column(
+      // RadioGroup mengatur pilihan tema untuk ketiga Radio di bawah (pengganti groupValue/onChanged)
+      child: RadioGroup<ThemeModeType>(
+        groupValue: themeProvider.themeModeType,
+        onChanged: (v) {
+          if (v != null) themeProvider.setThemeMode(v);
+        },
+        child: Column(
         children: [
           _buildSettingItem(
             context: context,
             icon: Icons.light_mode,
             title: 'Light Mode',
-            trailing: Radio<ThemeModeType>(
+            trailing: const Radio<ThemeModeType>(
               value: ThemeModeType.light,
-              groupValue: themeProvider.themeModeType,
-              onChanged: (_) => themeProvider.setThemeMode(ThemeModeType.light),
               activeColor: AppColors.primaryOrange,
             ),
             onTap: () => themeProvider.setThemeMode(ThemeModeType.light),
@@ -138,10 +141,8 @@ class SettingsScreen extends StatelessWidget {
             context: context,
             icon: Icons.dark_mode,
             title: 'Dark Mode',
-            trailing: Radio<ThemeModeType>(
+            trailing: const Radio<ThemeModeType>(
               value: ThemeModeType.dark,
-              groupValue: themeProvider.themeModeType,
-              onChanged: (_) => themeProvider.setThemeMode(ThemeModeType.dark),
               activeColor: AppColors.primaryOrange,
             ),
             onTap: () => themeProvider.setThemeMode(ThemeModeType.dark),
@@ -152,16 +153,15 @@ class SettingsScreen extends StatelessWidget {
             context: context,
             icon: Icons.auto_mode,
             title: 'System Default',
-            trailing: Radio<ThemeModeType>(
+            trailing: const Radio<ThemeModeType>(
               value: ThemeModeType.system,
-              groupValue: themeProvider.themeModeType,
-              onChanged: (_) => themeProvider.setThemeMode(ThemeModeType.system),
               activeColor: AppColors.primaryOrange,
             ),
             onTap: () => themeProvider.setThemeMode(ThemeModeType.system),
             isDark: isDark,
           ),
         ],
+        ),
       ),
     ).animate(delay: 100.ms).fadeIn().slideY(begin: 0.1);
   }
@@ -312,8 +312,8 @@ class SettingsScreen extends StatelessWidget {
                 height: 36,
                 decoration: BoxDecoration(
                   color: isDestructive
-                      ? AppColors.error.withOpacity(0.1)
-                      : AppColors.primaryOrange.withOpacity(0.1),
+                      ? AppColors.error.withValues(alpha: 0.1)
+                      : AppColors.primaryOrange.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
@@ -378,7 +378,7 @@ class SettingsScreen extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppColors.error.withOpacity(0.1),
+                color: AppColors.error.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(

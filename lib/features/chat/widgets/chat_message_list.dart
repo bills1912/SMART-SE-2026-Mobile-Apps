@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
@@ -219,7 +218,7 @@ class _ChatMessageListState extends State<ChatMessageList> {
       height: 8,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.primaryOrange.withOpacity(0.6),
+        color: AppColors.primaryOrange.withValues(alpha: 0.6),
       ),
     )
         .animate(onPlay: (controller) => controller.repeat())

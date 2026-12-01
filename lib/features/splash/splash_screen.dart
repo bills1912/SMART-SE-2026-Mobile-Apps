@@ -84,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       borderRadius: BorderRadius.circular(32),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.primaryRed.withOpacity(0.4),
+                          color: AppColors.primaryRed.withValues(alpha: 0.4),
                           blurRadius: 30,
                           offset: const Offset(0, 10),
                         ),
@@ -150,7 +150,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     child: CircularProgressIndicator(
                       strokeWidth: 3,
                       valueColor: AlwaysStoppedAnimation<Color>(
-                        AppColors.primaryOrange.withOpacity(0.8),
+                        AppColors.primaryOrange.withValues(alpha: 0.8),
                       ),
                     ),
                   )
@@ -194,7 +194,7 @@ class _SplashScreenState extends State<SplashScreen> {
             shape: BoxShape.circle,
             gradient: RadialGradient(
               colors: [
-                AppColors.primaryOrange.withOpacity(isDark ? 0.1 : 0.15),
+                AppColors.primaryOrange.withValues(alpha: isDark ? 0.1 : 0.15),
                 Colors.transparent,
               ],
             ),
@@ -223,7 +223,7 @@ class _SplashScreenState extends State<SplashScreen> {
             shape: BoxShape.circle,
             gradient: RadialGradient(
               colors: [
-                AppColors.primaryRed.withOpacity(isDark ? 0.08 : 0.12),
+                AppColors.primaryRed.withValues(alpha: isDark ? 0.08 : 0.12),
                 Colors.transparent,
               ],
             ),

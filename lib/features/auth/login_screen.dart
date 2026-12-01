@@ -86,6 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
       AppLogger.debug('[LoginScreen] Sending to backend...');
 
+      if (!mounted) return;
       final authProvider = context.read<AuthProvider>();
       final success = await authProvider.loginWithGoogle(
         idToken: '',
@@ -159,12 +160,9 @@ class _LoginScreenState extends State<LoginScreen> {
     final double safeBottomPadding =
     bottomPadding > 0 ? (bottomPadding + 20).toDouble() : 40.0;
 
-    // FIX: Wrap with WillPopScope to prevent back button from going to splash
-    return WillPopScope(
-      onWillPop: () async {
-        // Allow back button to exit the app from login screen
-        return true;
-      },
+    // Tombol kembali boleh menutup aplikasi dari layar login (tidak kembali ke splash)
+    return PopScope(
+      canPop: true,
       child: Scaffold(
         extendBody: true,
         extendBodyBehindAppBar: true,
@@ -365,7 +363,7 @@ class _LoginScreenState extends State<LoginScreen> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryRed.withOpacity(0.3),
+            color: AppColors.primaryRed.withValues(alpha: 0.3),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -416,7 +414,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 'https://www.google.com/favicon.ico',
                 width: 20,
                 height: 20,
-                errorBuilder: (_, __, ___) => const Icon(
+                errorBuilder: (_, _, _) => const Icon(
                   Icons.g_mobiledata,
                   color: Colors.red,
                   size: 24,

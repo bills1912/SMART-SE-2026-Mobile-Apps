@@ -106,7 +106,7 @@ class _SpatialAnalysisCardState extends State<SpatialAnalysisCard> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -212,7 +212,7 @@ class _SpatialAnalysisCardState extends State<SpatialAnalysisCard> {
                 width: 22,
                 height: 22,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.15),
+                  color: color.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Center(
@@ -244,9 +244,9 @@ class _SpatialAnalysisCardState extends State<SpatialAnalysisCard> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.1),
+                        color: color.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: color.withOpacity(0.3)),
+                        border: Border.all(color: color.withValues(alpha: 0.3)),
                       ),
                       child: Text(
                         typeLabel,
@@ -362,7 +362,7 @@ class _SpatialAnalysisCardState extends State<SpatialAnalysisCard> {
             width: 32,
             height: 32,
             decoration: BoxDecoration(
-              color: typeData.color.withOpacity(0.12),
+              color: typeData.color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(typeData.icon, size: 16, color: typeData.color),
@@ -432,10 +432,10 @@ class _SpatialAnalysisCardState extends State<SpatialAnalysisCard> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: typeData.color.withOpacity(0.08),
+                          color: typeData.color.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                              color: typeData.color.withOpacity(0.25)),
+                              color: typeData.color.withValues(alpha: 0.25)),
                         ),
                         child: Text(
                           p,
@@ -671,7 +671,7 @@ class _SpatialAnalysisCardState extends State<SpatialAnalysisCard> {
                           ? AppColors.darkSurface
                           : AppColors.lightSurface,
                       valueColor: AlwaysStoppedAnimation(
-                        AppColors.primaryOrange.withOpacity(0.7 - e.key * 0.15),
+                        AppColors.primaryOrange.withValues(alpha: 0.7 - e.key * 0.15),
                       ),
                       minHeight: 5,
                     ),

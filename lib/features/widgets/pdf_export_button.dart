@@ -77,7 +77,7 @@ class PdfExportButton extends StatelessWidget {
             boxShadow: _canExport
                 ? [
               BoxShadow(
-                color: AppColors.primaryRed.withOpacity(0.25),
+                color: AppColors.primaryRed.withValues(alpha: 0.25),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),

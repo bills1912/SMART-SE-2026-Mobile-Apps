@@ -251,13 +251,13 @@ class _GreetingSection extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppColors.primaryRed.withOpacity(isDark ? 0.25 : 0.08),
-            AppColors.primaryOrange.withOpacity(isDark ? 0.15 : 0.04),
+            AppColors.primaryRed.withValues(alpha: isDark ? 0.25 : 0.08),
+            AppColors.primaryOrange.withValues(alpha: isDark ? 0.15 : 0.04),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: AppColors.primaryOrange.withOpacity(isDark ? 0.3 : 0.15),
+          color: AppColors.primaryOrange.withValues(alpha: isDark ? 0.3 : 0.15),
         ),
       ),
       child: Row(
@@ -267,7 +267,7 @@ class _GreetingSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$greeting, ${user?.name?.split(' ').first ?? 'Analis'}! 👋',
+                  '$greeting, ${user?.name.split(' ').first ?? 'Analis'}! 👋',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -294,7 +294,7 @@ class _GreetingSection extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryRed.withOpacity(0.3),
+                  color: AppColors.primaryRed.withValues(alpha: 0.3),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),

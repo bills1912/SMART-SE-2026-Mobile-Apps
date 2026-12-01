@@ -15,7 +15,7 @@ class QuickPromptGrid extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: kQuickPrompts.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        separatorBuilder: (_, _) => const SizedBox(width: 10),
         itemBuilder: (context, i) {
           final p = kQuickPrompts[i];
           return _QuickPromptChip(
@@ -76,10 +76,10 @@ class _QuickPromptChipState extends State<_QuickPromptChip> {
           decoration: BoxDecoration(
             color: isDark ? AppColors.darkCard : Colors.white,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: color.withOpacity(isDark ? 0.35 : 0.2)),
+            border: Border.all(color: color.withValues(alpha: isDark ? 0.35 : 0.2)),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(0.08),
+                color: color.withValues(alpha: 0.08),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -101,7 +101,7 @@ class _QuickPromptChipState extends State<_QuickPromptChip> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 5, vertical: 2),
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.12),
+                        color: color.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(

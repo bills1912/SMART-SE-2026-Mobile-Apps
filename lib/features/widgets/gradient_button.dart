@@ -96,7 +96,7 @@ class _GradientButtonState extends State<GradientButton>
                       ? []
                       : [
                           BoxShadow(
-                            color: AppColors.primaryRed.withOpacity(0.4),
+                            color: AppColors.primaryRed.withValues(alpha: 0.4),
                             blurRadius: 15,
                             offset: const Offset(0, 6),
                           ),
@@ -242,7 +242,7 @@ class IconGradientButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(size / 3),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryRed.withOpacity(0.3),
+              color: AppColors.primaryRed.withValues(alpha: 0.3),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),

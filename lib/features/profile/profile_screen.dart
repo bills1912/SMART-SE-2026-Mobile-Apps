@@ -106,7 +106,7 @@ class ProfileScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryRed.withOpacity(0.3),
+                  color: AppColors.primaryRed.withValues(alpha: 0.3),
                   blurRadius: 20,
                   offset: const Offset(0, 8),
                 ),
@@ -347,7 +347,7 @@ class ProfileScreen extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: AppColors.primaryOrange.withOpacity(0.1),
+              color: AppColors.primaryOrange.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
@@ -444,7 +444,7 @@ class ProfileScreen extends StatelessWidget {
           gradient: LinearGradient(
             colors: [
               AppColors.error,
-              AppColors.error.withOpacity(0.8),
+              AppColors.error.withValues(alpha: 0.8),
             ],
           ),
           child: Row(
@@ -482,8 +482,8 @@ class ProfileScreen extends StatelessWidget {
                 height: 36,
                 decoration: BoxDecoration(
                   color: isDestructive
-                      ? AppColors.error.withOpacity(0.1)
-                      : AppColors.primaryOrange.withOpacity(0.1),
+                      ? AppColors.error.withValues(alpha: 0.1)
+                      : AppColors.primaryOrange.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
@@ -545,7 +545,7 @@ class ProfileScreen extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppColors.error.withOpacity(0.1),
+                color: AppColors.error.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
@@ -644,6 +644,7 @@ class ProfileScreen extends StatelessWidget {
 
     if (confirmed == true) {
       await authProvider.logout();
+      if (!context.mounted) return;
       Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
     }
   }
