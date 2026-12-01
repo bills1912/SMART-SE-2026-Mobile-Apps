@@ -12,6 +12,7 @@ import 'core/providers/dashboard_provider.dart';
 import 'core/services/storage_service.dart';
 import 'core/services/api_service.dart';
 import 'features/paluta/data/paluta_cache_service.dart';
+import 'features/paluta/data/geojson_loader.dart';
 
 import 'features/splash/splash_screen.dart';
 import 'features/auth/login_screen.dart';
@@ -29,6 +30,7 @@ void main() async {
 
   await Hive.initFlutter();
   await PalutaCacheService.init();
+  await GeoJsonLoader.init();
   await StorageService.init();
 
   await SystemChrome.setPreferredOrientations([

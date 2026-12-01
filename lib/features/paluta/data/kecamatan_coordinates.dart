@@ -75,6 +75,14 @@ const Map<String, KecamatanCoordinate> kKecamatanPalutaCoordinates = {
 };
 
 /// Titik tengah kabupaten (dipakai sebagai posisi awal kamera peta).
-const double kPalutaCenterLat = 1.58;
-const double kPalutaCenterLng = 99.65;
+/// Dihitung dari bounding box GeoJSON batas kecamatan resmi BPS (kode
+/// wilayah 1220) -- lebih akurat drpd estimasi manual sebelumnya.
+/// Bounding box: lat 1.2318-2.0422, lng 99.3598-100.3375.
+const double kPalutaCenterLat = 1.637;
+const double kPalutaCenterLng = 99.849;
 const double kPalutaDefaultZoom = 10.0;
+/// Batas kabupaten, dipakai utk fitBounds saat peta pertama dibuka.
+const double kPalutaBoundsMinLat = 1.2318;
+const double kPalutaBoundsMaxLat = 2.0422;
+const double kPalutaBoundsMinLng = 99.3598;
+const double kPalutaBoundsMaxLng = 100.3375;

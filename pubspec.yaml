@@ -84,7 +84,7 @@ dependencies:
   intl: ^0.18.1
   uuid: ^4.2.2
   url_launcher: ^6.2.2
-  share_plus: ^7.2.1
+  share_plus: ^12.0.1
   path_provider: ^2.1.1
   permission_handler: ^11.1.0
 
@@ -92,8 +92,8 @@ dependencies:
   latlong2: ^0.9.0
   
   # Audio Recording
-#  record: ^5.1.2
-#  speech_to_text: ^6.3.0
+  #  record: ^5.1.2
+  #  speech_to_text: ^6.3.0
   
   # PDF & Document Generation
   pdf: ^3.10.7
@@ -128,7 +128,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/animations/
-    
+
   fonts:
     - family: Sora
       fonts:

@@ -45,4 +45,22 @@ class PalutaApiService {
     return (data['desa'] as List<dynamic>? ?? [])
         .cast<Map<String, dynamic>>();
   }
+
+  /// Ambil batas wilayah GeoJSON dari database (bukan lagi file lokal di
+  /// aplikasi -- lihat backend/upload_geo_boundaries.py).
+  /// [level] = 'kecamatan' | 'desa' | 'sls'.
+  Future<Map<String, dynamic>> fetchGeoBoundaries(
+    String level, {
+    String? kecamatan,
+    String? desa,
+  }) async {
+    final response = await _dio.get(
+      '/paluta/geo/$level',
+      queryParameters: {
+        if (kecamatan != null) 'kecamatan': kecamatan,
+        if (desa != null) 'desa': desa,
+      },
+    );
+    return response.data as Map<String, dynamic>;
+  }
 }
